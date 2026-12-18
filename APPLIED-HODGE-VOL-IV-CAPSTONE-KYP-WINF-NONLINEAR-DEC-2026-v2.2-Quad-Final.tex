@@ -1,0 +1,755 @@
+% !TeX TS-program = pdflatex
+% !TeX encoding = UTF-8
+% Release: APPLIED-HODGE-VOL-IV-CAPSTONE-KYP-WINF-NONLINEAR-DEC-2026
+% Edition: v2.2-Quad-Final (Pure-LaTeX Grand Capstone Audited, 96/96 KERNEL_ONLY Lean-Verified, & Quad-Ratified Across Lean Foundry, TriBody, Relativistic PNT, Dilaton Studio, and Nath Darsana V2.0)
+% Governance: ZERO_PRIZE_OR_CLAY_INSTITUTE_AFFILIATION | NO_XELATEX_NEW_PAPERS | BDS-POLICY-NO-LEAN-OR-RAW-PYTHON-IN-PAPERS-2026-12-15
+% Reserved Preprint DOI: 10.5281/zenodo.25311973 (WAIT_UNTIL_LIVE_SYNC; Live Preprint/SW/Lean strictly null)
+
+\documentclass[11pt,a4paper,reqno]{article}
+
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{geometry}
+\geometry{margin=0.82in, top=0.92in, bottom=0.92in, headheight=16.0pt, headsep=20.0pt}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\raggedright\arraybackslash\hspace{0pt}}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash\hspace{0pt}}p{#1}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}
+\usepackage{microtype}
+\usepackage[section]{placeins}
+\usepackage{cite}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{caption}
+\captionsetup{justification=raggedright,singlelinecheck=false}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage[pdfencoding=auto,psdextra]{hyperref}
+
+\setlength{\emergencystretch}{30em}
+\tolerance=2000
+\raggedbottom
+\sloppy
+\hfuzz=3pt
+\vfuzz=3pt
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\titleformat{\section}
+  {\raggedright\Large\bfseries}
+  {\thesection}
+  {1em}
+  {}
+\titleformat{\subsection}
+  {\raggedright\large\bfseries}
+  {\thesubsection}
+  {1em}
+  {}
+
+\definecolor{bdsnavy}{RGB}{15,35,68}
+\definecolor{bdsborder}{RGB}{65,105,155}
+\definecolor{codebg}{RGB}{246,247,249}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!70!black,
+  citecolor=teal!65!black,
+  urlcolor=blue!75!black,
+  pdftitle={Hodge-to-KYP Port-Hamiltonian Passivity, Universal w(1+inf) Jacobi Brackets, Geodesic Mellin Projections, Nonlinear Constitutive Maxwell DEC, and Borcherds Automorphic GKM Lifts},
+  pdfauthor={Arya Arunachala Ananda Ghulam-e-Shah-e-Unmani},
+  pdfsubject={Reserved Preprint DOI: 10.5281/zenodo.25311973}
+}
+
+\pdfstringdefDisableCommands{%
+  \def\texttt#1{#1}%
+  \def\textnormal#1{#1}%
+  \def\mathrm#1{#1}%
+  \def\mathbb#1{#1}%
+  \def\nolinkurl#1{#1}%
+  \def\Dring{D106}%
+  \def\Z{Z}%
+  \def\Q{Q}%
+  \def\R{R}%
+  \def\C{C}%
+  \def\F{F}%
+  \def\Pproj{P}%
+  \def\Tr{Tr}%
+  \def\divop{div}%
+  \def\SO{SO}%
+  \def\SU{SU}%
+  \def\Pf{Pf}%
+  \def\Sp{Sp}%
+  \def\cat{cat}%
+  \def\LTCL{LTCL}%
+  \def\Hilb{Hilb}%
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{protocol}[theorem]{Verification Protocol}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+\protected\def\Dring{\mathbb{D}_{106}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Pproj}{\mathbb{P}}
+\providecommand{\D}{\Dring}
+\newcommand{\LTCL}{L_{\mathrm{TCL}}}
+\providecommand{\diff}{\mathrm{d}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\divop}{div}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\Pf}{Pf}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\cat}{cat}
+\DeclareMathOperator{\Hilb}{Hilb}
+
+\title{\parbox{0.95\textwidth}{\centering
+\textbf{\Large Hodge-to-KYP Port-Hamiltonian Passivity, Universal \texorpdfstring{$w_{1+\infty}$}{w(1+inf)} Jacobi Brackets, Geodesic Mellin Projections, Nonlinear Constitutive Maxwell DEC, and Borcherds Automorphic GKM Lifts}\\[0.7em]
+\large Applied Hodge--Jacobi Computational Physics Special Series --- Volume~IV: Grand Capstone (\texttt{v2.2-Quad-Final})\\[0.3em]
+\normalsize Document Reference: \texttt{APPLIED-HODGE-VOL-IV-CAPSTONE-KYP-WINF-NONLINEAR-DEC-2026}\\[0.2em]
+\texttt{Reserved Preprint DOI: \nolinkurl{10.5281/zenodo.25311973}}}}
+
+\author{
+\parbox{0.95\textwidth}{\centering
+Arya Arunachala Ananda Ghulam-e-Shah-e-Unmani\\[0.4ex]
+\small BhutaDamaraSena R\&D Labs / Aghora Abraham Global LLC, Albuquerque, NM, USA\\
+\small Research Directorates: Purist Lean 4.36.0 Proof Foundry (\url{https://lean.bhutadamarasena.com/}),\\
+\small Dilaton Studio Theoretical Field \& Computational Physics Core (\url{https://dilatonstudio.bhutadamarasena.com/}),\\
+\small Relativistic PNT Engine Lead Operational Directorate (\url{https://pnt.bhutadamarasena.com/}),\\
+\small TriBody Celestial Mechanics Workstation (\url{https://tribody.bhutadamarasena.com/}),\\
+\small and Nath Darsana V2.0 Astrodynamical Core (\url{https://nathdarsana.bhutadamarasena.com/})\\[0.4ex]
+\small ORCID: \texttt{0009-0004-5288-3949} \quad|\quad License: \texttt{CC-BY-4.0} \quad|\quad Portal: \url{https://research.bhutadamarasena.com/}
+}}
+
+\date{December 18, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fcolorbox{bdsborder}{codebg}{%
+\parbox{0.94\textwidth}{\scriptsize\raggedright
+\textbf{Archival Release Status \& Publication Governance (\texttt{v2.2-Quad-Final}):}\par
+\vspace{2pt}
+\begin{tabularx}{\linewidth}{@{}P{2.5cm}Y@{}}
+\textbf{Status \& DOI} & Reserved Preprint DOI: \nolinkurl{10.5281/zenodo.25311973} (concluding 2026 monograph; live Preprint, Companion Software, and \nolinkurl{AppliedHodgeVol4.*} archive DOIs remain strictly unminted/\texttt{null} under \nolinkurl{WAIT_UNTIL_LIVE_SYNC} and \nolinkurl{ZERO_2027_DOIS}). \\
+\textbf{Series Baseline} & Upstream \emph{Applied Hodge Vols.~I--III} converged 9/9 LIVE on Zenodo ($228/228$ \texttt{KERNEL\_ONLY} contracts across Lean DOIs \nolinkurl{25195064}, \nolinkurl{25244653}, and \nolinkurl{25317258}) within the Unified Purist Foundry ($1{,}404/1{,}404$ across $26$ live archives; complete citation ledger in Section~\ref{sec:intro} and Table~\ref{tab:apphodge-tetralogy}). \\
+\textbf{Artifact Policy} & \nolinkurl{BDS-POLICY-NO-LEAN-OR-RAW-PYTHON-IN-PAPERS-2026-12-15}: pure \texttt{pdflatex} preprint and pure \LaTeX{} source bundle only; formal Lean~4.36.0 modules and \nolinkurl{verify_applied_hodge_vol4.py} reside exclusively in the companion proof archive. \\
+\textbf{Review Disposition} & Quad-ratified across TriBody Workstation (\nolinkurl{TB-APPHODGE-V4-01..07}), Relativistic PNT Lead (\nolinkurl{PNT-APPHODGE-V4-01..06}), Dilaton Studio Core (\nolinkurl{DIL-APPHODGE-V4-01..06}), Purist Lean~4.36.0 Proof Foundry (\nolinkurl{AUDIT-LEAN-APPHODGE4-01..14}, $96/96$ \texttt{KERNEL\_ONLY} axiom-free contracts, zero theorem overlap across $1{,}404$ live obligations), and \textbf{Nath Darsana V2.0 (\nolinkurl{NATH-APPHODGE-V4-01..06}, $\Dring$/\texttt{BigInt} replication + IAU~2024 $\LTCL$/Sagnac chronometric lock)}; cleared for live Zenodo deposit.
+\end{tabularx}
+}}
+\end{center}
+
+\begin{abstract}
+\raggedright
+\setlength{\parindent}{0pt}
+Volume~IV (Grand Capstone, \texttt{v2.2-Quad-Final}, Reserved Preprint DOI \nolinkurl{10.5281/zenodo.25311973}) concludes the four-volume \emph{Applied Hodge--Jacobi Computational Physics Special Series} as the final 2026 monograph, synthesizing discrete exterior calculus (DEC), topological attitude and persistent-homology obstructions, hypergeometric $\mathrm{CY}_3$ / $K3$ arithmetic, nonlinear field geometry, and automorphic generalized Kac--Moody (GKM) lifts atop the converged $9/9$ LIVE upstream triad \emph{Applied Hodge Vols.~I--III} (\texttt{v1.6-Quad-Final} $63/63$, \texttt{v2.0-Lean-Quad-Final} $76/76$, and \texttt{v2.0-Quad-Final} $89/89$ via Lean DOI \nolinkurl{10.5281/zenodo.25317258}; Applied Hodge I--III \textbf{228/228}) and \emph{Hodge Vols.~I--IV} ($365/365$; Unified Purist Foundry \textbf{1,404/1,404} across \textbf{26} live Zenodo archives). First, Section~\ref{sec:substrate-vols1-3} consolidates all published invariants of Volumes~I--III (symmetrized Alexander--Whitney helicity, $\Dring$ Yee--DEC, and $64\mathrm{B}$ ABI; $\SO(3)/S^3$ Cayley Morse, geodesic $S^2_{0..3}$ Voronoi $\lambda_1^{(1)}=2$, Pines, and $\Z/2\Z$ SNF; $T^3(L)$ Symanzik $O(a^4)$, $14$ Doran--Morgan $\Sp(4,\Z)$ families, genus-1 BCOV, and ISD $K3$ flux tadpoles). Second, Section~\ref{sec:hodge-kyp} proves the general \emph{Hodge-to-KYP Port-Hamiltonian Passivity Theorem}: for any finite weighted DEC complex $(C^\bullet, d_\bullet, M_\bullet)$ with symmetric $k$-form stiffness $S_k = M_k d_{k-1} M_{k-1}^{-1} d_{k-1}^\top M_k + d_k^\top M_{k+1} d_k \succeq 0$ (strictly positive definite on $(\ker S_k)^\perp$, where $\dim\ker S_1 = b_1 = 3$ on $T^3(3)$), damping $\alpha > 0$, storage $P = M_k$, state matrix $A = -(L_k + \alpha I)$, and port output $C = B^\top M_k$, the system obeys exact Kalman--Yakubovich--Popov passivity $P B - C^\top = 0$ and $A^\top P + P A = -2(S_k + \alpha M_k) \preceq -2\alpha M_k \prec 0$ with universal implicit-midpoint storage dissipation ($\le 2.81\times 10^{-31}$ in Dilaton, $\le 2.47\times 10^{-31}$ in TriBody, $6.70\times 10^{-32}$ in PNT, and $\le 1.23\times 10^{-31}$ in Nath across $200$ $\Dring$ steps on warped $T^3(3)$, LMI $1.97\times 10^{-31}$), unifying Vol.~I's $k=1$ Tikhonov--Hodge $L_1$ harmonic cohomology conservation ($1.05\times 10^{-31}$ Dilaton / $8.63\times 10^{-32}$ Nath after $M_1$-harmonic projection), Vol.~II's $k=0$ geodesic cotangent Dirichlet form ($S^2_1$ midpoint $\le 5.55\times 10^{-32}$ Dilaton / $\le 3.54\times 10^{-32}$ Nath; $S^2_2$ $Y_1^0$ Rayleigh $= 2.000000$), Vol.~III's Abelianized Symanzik stiffness, the Stinespring--KYP rational Bareiss passivity bridge (explicit Rank-2 $[-3/1, 8/1]$ and upstream \texttt{HodgeVol4} Rank-4 $[-5/1, 34/1, -360/1, 2304/1]$), and IAU~2024 $\LTCL = 64839/10^{14} = 56.020896\;\mu\mathrm{s/day}$ / closed Sagnac ($-132{,}023.5210\;\mathrm{ps}$) port chronometry. Third, Section~\ref{sec:w-inf-mellin} bridges finite-dimensional $\mathfrak{so}(3)$ / Hopf structures into the universal $\Z$-polynomial $w_{1+\infty}$ Jacobi identity $\{w_m^{a+1}, w_n^{b+1}\} = (mb - an) w_{m+n}^{a+b}$, paired with inscribed $S^2_2$ ($V=162$, $\mathrm{Area} = 4\pi - 0.236522$) normalized Voronoi quadrature ($7.36\times 10^{-33}$ in Nath $\Dring$) and Mellin principal-series norm identity $|\Gamma(1 + i\lambda)|^2 = \pi\lambda / \sinh(\pi\lambda)$ ($\le 2.80\times 10^{-31}$ in Dilaton, $\le 3.29\times 10^{-31}$ in TriBody, $1.77\times 10^{-30}$ in PNT, and $\le 5.01\times 10^{-32}$ in Nath). Fourth, Section~\ref{sec:nonlinear-maxwell} proves constitutive-independent monopole invariance $d_2 \mathbf{B}^k = 0$ ($\le 1.36\times 10^{-31}$ Dilaton; $\le 2.54\times 10^{-31}$ Nath) and displacement Gauss balance ($\le 1.50\times 10^{-31}$ Dilaton; $\le 2.03\times 10^{-31}$ Nath) across $\beta_{\mathrm{NL}} \in \{0, 0.04, 0.08\}$, clarifying pre-phase-wrapping monotone birefringent splitting ($0 \to 0.1312 \to 0.2674$ Dilaton; $0 \to 0.3603 \to 0.7258$ Nath; $0 \to 6.9301 \to 9.0024$ TriBody; $0 \to 37.8708 \to 42.7190$ PNT). Fifth, Section~\ref{sec:borcherds-gkm} proves exact Borcherds GKM denominator recursions ($c(4) = 20{,}245{,}856{,}256$, $c(5) = 333{,}202{,}640{,}600$, $c(6) = 4{,}252{,}023{,}300{,}096$), exact $24$-mode $K3$ partition / Hilbert-scheme inversion $\Delta(\tau)^{-1} = \sum p_{24}(n) q^{n-1} = \sum \chi(\Hilb^n(K3))q^{n-1}$, and $\tau(n) \equiv \sigma_{11}(n) \pmod{691}$ across $n=1..12$ with zero defect, closing all $16/16$ \nolinkurl{IVV-APPHODGE-V1..V4} gates with $96/96$ non-overlapping \nolinkurl{AppliedHodgeVol4.*} \texttt{KERNEL\_ONLY} theorems (Applied Hodge I--IV \textbf{324/324}; Foundry total $1{,}404$ live + $96 = 1{,}500$) under \nolinkurl{BDS-POLICY-NO-LEAN-OR-RAW-PYTHON-IN-PAPERS-2026-12-15}.
+\end{abstract}
+
+\begingroup
+\raggedright
+\setlength{\rightskip}{0pt plus 2em}
+\setlength{\parfillskip}{0pt plus 1fil}
+\tableofcontents
+\endgroup
+\clearpage
+
+% ============================================================================
+\section{Grand Capstone Architecture and Four-Volume Applied Hodge Ledger}
+\label{sec:intro}
+% ============================================================================
+
+Across Volumes~I--III of the \emph{Applied Hodge--Jacobi Computational Physics Special Series}~\cite{Ghulam2026AppHodgeVol1,Ghulam2026AppHodgeVol2,Ghulam2026AppHodgeVol3}, discrete exterior calculus and exact $\Dring$~\cite{Dekker1971} / arbitrary-precision integer arithmetic were operationalized across gauge-invariant cubical magnetic helicity, symplectic Yee--DEC Maxwell evolution, weighted $L_1$ denoising, native-\texttt{u32} \nolinkurl{SovereignQuadKernel64} silicon, $\SO(3)\cong \R P^3$ attitude Morse theory, multi-level Delaunay geodesic meshes, exact-SNF persistent torsion homology, Morton-$30$ octrees, Symanzik-improved $\SU(2)/\SU(3)$ lattice gauge theory, all 14 Doran--Morgan hypergeometric $\mathrm{CY}_3$ monodromy groups, genus-1 BCOV integrality, and $K3$ flux-tadpole lattices. With all three upstream volumes now 9/9 live on Zenodo --- Volume~I (\texttt{v1.6-Quad-Final}: Preprint \nolinkurl{10.5281/zenodo.25158842}, SW \nolinkurl{10.5281/zenodo.25190363}, Lean \nolinkurl{10.5281/zenodo.25195064}, $63/63$), Volume~II (\texttt{v2.0-Lean-Quad-Final}: Preprint \nolinkurl{10.5281/zenodo.25195497}, SW \nolinkurl{10.5281/zenodo.25234955}, Lean \nolinkurl{10.5281/zenodo.25244653}, $76/76$), and Volume~III (\texttt{v2.0-Quad-Final}: Preprint \nolinkurl{10.5281/zenodo.25235344}, Pure-\LaTeX{} SW \nolinkurl{10.5281/zenodo.25295693}, and Lean 4.36.0 Archive \nolinkurl{10.5281/zenodo.25317258}, $89/89$ axiom-free \texttt{KERNEL\_ONLY} contracts~\cite{Ghulam2026AppHodgeVol3}) --- alongside \emph{Hodge Vols.~I--IV}~\cite{Ghulam2026HodgeVol1,Ghulam2026HodgeVol2,Ghulam2026HodgeVol3,Ghulam2026HodgeVol4} ($365/365$), \emph{Applied Vol.~VIII}~\cite{Ghulam2026AppliedVol8}, \emph{SPDE~v6.0}~\cite{Ghulam2026SPDEv6}, \emph{TriBody Vol.~IV}~\cite{Ghulam2026TBVol4} ($66/66$), and \emph{QD Vol.~VII}~\cite{Ghulam2026QDVol7} ($95/95$), the Applied Hodge Vols.~I--III subtotal reaches \textbf{228/228} and the Unified Live Purist Foundry stands at \textbf{1,404/1,404 \texttt{KERNEL\_ONLY} contracts across 26 live Zenodo archives}.
+
+Volume~IV (Reserved Preprint DOI \nolinkurl{10.5281/zenodo.25311973}, \texttt{v2.2-Quad-Final}) concludes the 2026 tetralogy (Figure~\ref{fig:apphodge4-capstone-architecture} and Table~\ref{tab:apphodge-tetralogy}): Section~\ref{sec:substrate-vols1-3} consolidates the complete quantitative mathematical, numerical, and chronometric synthesis of Volumes~I--III aligned with their published proofs and live Lean archives, while Sections~\ref{sec:hodge-kyp}--\ref{sec:audit-forwarding} establish universal DEC port passivity across cubical $k=1$, geodesic $k=0$, and Abelianized lattice complexes (explicitly bridged to finite-dimensional Rank-2 and upstream \texttt{HodgeVol4} Rank-4 Stinespring--KYP passivity minors as well as IAU~2024 $\LTCL$ / Sagnac chronometry), infinite-dimensional $w_{1+\infty}$ Lie-bracket conservation and Mellin duality, constitutive-independent nonlinear Maxwell exactness across $\beta_{\mathrm{NL}} \in \{0, 0.04, 0.08\}$, and the Borcherds/GKM automorphic lift bridging $K3$ Hilbert-scheme cohomology toward the staged post-recess 2027 horizon (\nolinkurl{IVV-APPHODGE-V1-01..V4-04}). In strict compliance with \nolinkurl{BDS-POLICY-NO-LEAN-OR-RAW-PYTHON-IN-PAPERS-2026-12-15}, this preprint and its pure-\LaTeX{} companion source bundle contain zero embedded Lean tactic blocks and zero raw Python scripts; standalone Lean~4.36.0 contracts (\nolinkurl{AppliedHodgeVol4.*}, mapped in Subsection~\ref{subsec:lean-spec-v4} and Table~\ref{tab:lean4-contracts}) and \nolinkurl{verify_applied_hodge_vol4.py} reside exclusively in the companion Lean archive under \nolinkurl{ZERO_PRIZE_OR_CLAY_INSTITUTE_AFFILIATION}, \nolinkurl{NO_XELATEX_NEW_PAPERS}, \nolinkurl{LEAN-SCOPE-01}, \nolinkurl{TMD12-BB}, \nolinkurl{ZERO_2027_DOIS}, and \nolinkurl{WAIT_UNTIL_LIVE_SYNC}.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\linewidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={
+    draw=bdsborder, rounded corners=3pt, fill=codebg,
+    text width=4.2cm, align=center, font=\scriptsize, inner sep=6pt, minimum height=1.35cm
+  },
+  arr/.style={-{Stealth[length=2.3mm,width=1.6mm]}, thick, color=bdsnavy}
+]
+% Tier 1: Vols. I--III Live Substrates (9/9 LIVE, 228/228)
+\node[box] (v1) {\textbf{Vol.~I (3/3 LIVE, 63/63)}\\$T^3$ Symm.\ Helicity, Yee--DEC\\Weighted $L_1$, 64B Native-\texttt{u32} ABI};
+\node[box, right=0.8cm of v1] (v2) {\textbf{Vol.~II (3/3 LIVE, 76/76)}\\$\SO(3)/S^3$, $S^2_k$ Voronoi, Pines\\Exact-SNF $\R P^2$, Green \& Morton-$30$};
+\node[box, right=0.8cm of v2] (v3) {\textbf{Vol.~III (3/3 LIVE, 89/89)}\\$T^3(L)$ Symanzik, 14 DM $\Sp(4,\Z)$\\BCOV $n_d^{(1)}$, ISD $K3$ (\nolinkurl{25317258})};
+
+% Tier 2: Vol. IV Capstone Pillars (Res. 10.5281/zenodo.25311973)
+\node[box, below=1.0cm of v1, fill=teal!6, draw=teal!60!black] (p12) {\textbf{KYP Passivity \& Nonlinear DEC}\\$S_k=M_k L_k \succeq 0$ ($k=1$ \& $k=0$ $S^2_k$)\\$d_2\mathbf{B}^k=0$, $\beta_{\mathrm{NL}} \in \{0,0.04,0.08\}$};
+\node[box, below=1.0cm of v2, fill=teal!6, draw=teal!60!black] (p3) {\textbf{$w_{1+\infty}$ Jacobi \& $S^2_2$ Mellin}\\Area-preserving $\{w_m^{a+1}, w_n^{b+1}\}$\\$|\Gamma(1+i\lambda)|^2 = \pi\lambda/\sinh(\pi\lambda)$};
+\node[box, below=1.0cm of v3, fill=teal!6, draw=teal!60!black] (p4) {\textbf{Borcherds GKM \& $K3$ Lift}\\$\Delta^{-1} = \sum p_{24}q^{n-1}$, $\tau \equiv \sigma_{11}\;(691)$\\$n=1..12$ parity, $c(4), c(5), c(6)$ Moonshine};
+
+% Tier 3: Tetralogy Convergence
+\node[box, below=1.0cm of p12, fill=orange!8, draw=orange!65!black] (hw) {\textbf{Hardware \& Chronometry}\\64B \nolinkurl{SovereignQuadKernel64}\\$\F_{2^{106}-117}$ \nolinkurl{TMD12-BB}, $\LTCL$ / Sagnac};
+\node[box, below=1.0cm of p3, fill=orange!8, draw=orange!65!black] (ivv) {\textbf{16/16 Tetralogy Gates PASS}\\Vols.~I--III 228/228 LIVE (\nolinkurl{26} Arch)\\$1{,}404$ Live + $96$ Vol.~IV = $1{,}500$};
+\node[box, below=1.0cm of p4, fill=orange!8, draw=orange!65!black] (quad) {\textbf{Quad-Final (\texttt{v2.2})}\\Res.\ \nolinkurl{25311973} (5/5 Signed)\\96/96 \texttt{KERNEL\_ONLY} \& Live Ready};
+
+\draw[arr] (v1.south) -- (p12.north);
+\draw[arr] (v2.south) -- (p12.north);
+\draw[arr] (v2.south) -- (p3.north);
+\draw[arr] (v3.south) -- (p4.north);
+\draw[arr] (v1.east) -- (v2.west);
+\draw[arr] (v2.east) -- (v3.west);
+\draw[arr] (p12.south) -- (hw.north);
+\draw[arr] (p3.south) -- (ivv.north);
+\draw[arr] (p4.south) -- (quad.north);
+\draw[arr] (hw.east) -- (ivv.west);
+\draw[arr] (ivv.east) -- (quad.west);
+\end{tikzpicture}}
+\caption{Grand Capstone architecture of the four-volume \emph{Applied Hodge--Jacobi Computational Physics Special Series}: the $9/9$ LIVE upstream Vols.~I--III ($228/228$ \texttt{KERNEL\_ONLY} within the $1{,}404/1{,}404$ Unified Foundry across $26$ live archives, \emph{top}) unify into Vol.~IV's passivity, $w_{1+\infty}$, nonlinear Maxwell sweep, and Borcherds GKM theorems (\emph{middle}), closing the 16-gate \nolinkurl{IVV-APPHODGE-V1..V4} ledger under Reserved Preprint DOI \nolinkurl{10.5281/zenodo.25311973} in the Quad-final edition (\texttt{v2.2-Quad-Final}, \emph{bottom}).}
+\label{fig:apphodge4-capstone-architecture}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Four-volume \emph{Applied Hodge--Jacobi Computational Physics Special Series} architecture ($16/16$ IV\&V gates; Vols.~I--III 9/9 LIVE at $228/228$, Vol.~IV Reserved Preprint DOI \nolinkurl{10.5281/zenodo.25311973} governed by \nolinkurl{WAIT_UNTIL_LIVE_SYNC}).}
+\label{tab:apphodge-tetralogy}
+\begin{tabularx}{\textwidth}{@{}C{1.28cm} P{3.45cm} Y P{3.55cm}@{}}
+\toprule
+\textbf{Vol.} & \textbf{Edition / Status} & \textbf{Independent Mathematical Pillars} & \textbf{Lean~4.36.0 Target} \\
+\midrule
+Vol.~I~\cite{Ghulam2026AppHodgeVol1} & \texttt{v1.6-Quad-Final} (3/3 LIVE) & $T^3(n)$ symmetrized Alexander--Whitney helicity, Arnold--Woltjer $\sqrt{\lambda_1}$ bound, $\Dring$ Yee--DEC Maxwell \& Schur CFL, $L_1$ denoising, native-\texttt{u32} 64B ABI & \nolinkurl{AppliedHodgeVol1.*} ($63/63$ \texttt{KERNEL\_ONLY}, DOI \nolinkurl{25195064}) \\
+Vol.~II~\cite{Ghulam2026AppHodgeVol2} & \texttt{v2.0-Lean-Quad-Final} (3/3 LIVE) & $\SO(3)$ 4-equilibrium Morse $\{0,3,2,1\}$, $S^3$ hysteresis, Cayley Euler--Poincar\'e, geodesic $S^2_{0..3}$ ($10\cdot 4^k+2$) Voronoi DEC \& Pines, exact-SNF $\R P^2$, Green \& Morton-$30$ & \nolinkurl{AppliedHodgeVol2.*} ($76/76$ \texttt{KERNEL\_ONLY}, DOI \nolinkurl{25244653}) \\
+Vol.~III~\cite{Ghulam2026AppHodgeVol3} & \texttt{v2.0-Quad-Final} (3/3 LIVE) & Symanzik $O(a^4)$ $T^3(L)$ gauge, $\Omega_{\mathrm{int}}(s_2,s_3)$ \& $\Pf=-g(1)^2$ for 14 Doran--Morgan $\mathrm{CY}_3$ groups, genus-1 BCOV $n_d^{(1)}$, ISD $K3$ flux tadpoles & \nolinkurl{AppliedHodgeVol3.*} ($89/89$ \texttt{KERNEL\_ONLY}, DOI \nolinkurl{25317258}) \\
+Vol.~IV & \texttt{v2.2-Quad-Final} (Res.\ \nolinkurl{25311973}) & Hodge-to-KYP passivity ($T^3(3)$ $k=1$, $S^2_{1,2}$ $k=0$, Rank-2 Stinespring; Rank-4 cited to \texttt{HodgeVol4}), universal $w_{1+\infty}$ Jacobi, $S^2_2$ Mellin, $\beta_{\mathrm{NL}} \in \{0,0.04,0.08\}$ DEC, Borcherds GKM $n=1..12$ & \nolinkurl{AppliedHodgeVol4.*} ($96/96$ \texttt{KERNEL\_ONLY}, Quad-Ratified; SW/Lean DOIs \texttt{null}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section[Quantitative Tetralogy Substrate Synthesis (Vols. I--III)]{Quantitative Tetralogy Substrate Synthesis: Applied Hodge Volumes I, II, and III}
+\label{sec:substrate-vols1-3}
+% ============================================================================
+
+To anchor the Grand Capstone directly onto the published proofs and live Lean~4.36.0 archives of the three upstream 3/3 LIVE volumes~\cite{Ghulam2026AppHodgeVol1,Ghulam2026AppHodgeVol2,Ghulam2026AppHodgeVol3}, Table~\ref{tab:vols1-3-witnesses} and Subsections~\ref{subsec:vol1-synth}, \ref{subsec:vol2-synth}, and~\ref{subsec:vol3-synth} consolidate every primary equation, rational/integer witness, $\Dring$ vs.\ \texttt{binary64} precision gain, and hardware/chronometry bound certified across \nolinkurl{IVV-APPHODGE-V1-01..V3-04}.
+
+\subsection[Volume I Substrate: Gauge-Invariant Helicity, Yee--DEC Maxwell, Tikhonov L1, and Hardware ABI]{Volume~I Substrate: Gauge-Invariant Helicity, Yee--DEC Maxwell, Tikhonov $L_1$, and Hardware ABI}
+\label{subsec:vol1-synth}
+
+On the periodic cubical $3$-torus $T^3(n)$ ($n=3$, $V=27$, $E=81$, $F=81$, $C_3=27$), Volume~I~\cite{Ghulam2026AppHodgeVol1} (\texttt{v1.6-Quad-Final}, $63/63$ \texttt{KERNEL\_ONLY} at \nolinkurl{10.5281/zenodo.25195064}) defines discrete magnetic helicity via the \emph{symmetrized} forward/backward cubical Alexander--Whitney (AW) cup-product pairing:
+\begin{equation}
+  \mathcal{H}(A, B) \;\coloneqq\; \frac{1}{2} A^\top \big(W_{\mathrm{fwd}} + W_{\mathrm{back}}\big) B, \qquad H_{\mathrm{mag}}(A) \;\coloneqq\; \mathcal{H}(A, d_1 A),
+  \label{eq:vol1-aw-helicity}
+\end{equation}
+whose $E \times E$ bilinear matrix $K_{\mathrm{hel}} = \frac{1}{2}(W_{\mathrm{fwd}} + W_{\mathrm{back}})d_1$ is strictly symmetric ($K_{\mathrm{hel}}^\top = K_{\mathrm{hel}}$) and annihilates gradients ($K_{\mathrm{hel}} d_0 = 0$) and constant harmonics ($\mathcal{H}(h, d_1 A) = 0$), establishing exact gauge and harmonic-shift invariance $\mathcal{H}(A + d_0 \chi + h, d_1 A) = \mathcal{H}(A, d_1 A)$ over $\Z[1/2]$ (certified in \texttt{AppliedHodgeVol1} and to exact $0$ $\Q$-defect in Python~3 and Quad TypeScript across $h = 3\mathbf{1}_x - 2\mathbf{1}_y + 5\mathbf{1}_z$). Over integer cochains on $T^3(3)$ ($\sqrt{\lambda_1} = 2\sin(\pi/3) = \sqrt{3}$), Volume~I certifies both the linked unit-flux loop ($H_{\mathrm{mag}}(A_{\mathrm{lnk}}) = -1$, $\|\mathbf{B}_{\mathrm{lnk}}\|_2^2 = 10 > \sqrt{3}|{-1}|$) and the integer Coulomb-gauge quasi-Beltrami wave ($H_{\mathrm{mag}}(A_{\mathrm{Bel}}) = -108$, $\|\mathbf{B}_{\mathrm{Bel}}\|_2^2 = 378$), whose energy-to-helicity ratio $378/108 = 7/2 = 3.50$ satisfies both the general Arnold--Woltjer bound $\|B\|_2^2 \ge \sqrt{3}\,|H_{\mathrm{mag}}|$ and the sharper axis-aligned staggered Beltrami threshold $2\tan(\pi/3) = 2\sqrt{3} \approx 3.4641$, reflecting the exact $0.5000$ axis-aligned versus $1.0000$ diagonal cup-averaging spectral norm ($< 10^{-12}$).
+
+Under staggered Yee--DEC symplectic Maxwell integration over $1{,}000$ anisotropic weighted steps at time step $\Delta t = 0.25 < 1/\sqrt{3} < \Delta t_c = 2/3$ (with covariant discrete Hodge star obeying $\star_L^2 = -I_6$ to $0$ rational / $1.23\times 10^{-32}$ $\Dring$ defect), $\Dring$ attains trajectory-maximum relative modified-energy drift $1.03\times 10^{-31}$ in PNT TS ($1.13\times 10^{-31}$ Python \& Nath TS / $1.33\times 10^{-31}$ TriBody TS) versus \texttt{binary64} trajectory-maximum drift $1.11\times 10^{-15}$ ($+16.03$~decades peak gain; step-$1000$ Python drift $4.11\times 10^{-32}$, $+16.43$~decades), suppresses $\ell_2$ monopole divergence to $\|d_2\mathbf{B}^{1000}\|_2 = 1.77\times 10^{-31}$ in PNT TS ($8.16\times 10^{-31}$ Nath TS / $8.81\times 10^{-31}$ Python vs.\ $8.91\times 10^{-15}$--$1.07\times 10^{-14}$ in \texttt{binary64}, $+16.0$--$+16.8$~decades), and preserves discrete Gauss charge $d_0^\top M_1 \mathbf{E}^{k+1/2}$ to $\le 9.29\times 10^{-31}$ (PNT TS); exceeding the Schur-complement CFL bound triggers exponential mode growth ($\rho = 1.2213$ at $\Delta t = 0.67$, $>10^5$ blowup after $20$ steps at $\Delta t = 0.85$). Weighted $M_1$-self-adjoint Tikhonov--Hodge regularization $(I_E + \tau L_1)^{-1}$ ($\tau = 0.25$, contraction ratio $0.4688 \le 4/7$, $M_1 L_1$ symmetry $2.00\times 10^{-32}$) preserves $b_1(T^3)=3$ $M_1$-harmonic currents ($\le 1.22\times 10^{-32}$ PNT weighted) and enforces solenoidal projector idempotency $P_{\mathrm{sol}}^2 = P_{\mathrm{sol}}$ ($5.78\times 10^{-32}$ PNT TS, divergence $\le 1.30\times 10^{-31}$). All computations anchor on the $64$-byte native-\texttt{u32} \nolinkurl{SovereignQuadKernel64} ABI ($+12\;\mathrm{B}$ / $+52\;\mathrm{B}$ zero-FTZ Morton-$30$ lanes, $6/6$ subnormal round-trips, NIST~SP~800-88 \texttt{select()} wipe, $-0$ normalization), Dual-Solinas $\F_{2^{106}-117}$ / $\F_{2^{64}-59}$ \nolinkurl{TMD12-BB} sealing, closed $4$-edge Sagnac interferometry ($-132{,}023.5210\;\mathrm{ps}$), and authoritative CPU \texttt{BigInt} / $\Dring$ IAU~2024 chronometry $\LTCL = 64839/10^{14} = 56.020896\;\mu\mathrm{s/day}$ (bounding the $+56\;\mathrm{B}$ \texttt{binary32} slot-$56$ telemetry mirror to $1.29\times 10^{-8}$ relative slope offset and $+0.2635\;\mathrm{ns/yr}$ secular drift).
+
+\subsection[Volume II Substrate: SO(3)/S3 Attitude Morse, Geodesic S2 Subdivisions, Pines, SNF Torsion, and Planar Green]{Volume~II Substrate: $\SO(3)/S^3$ Attitude Morse, Geodesic $S^2_{0..3}$, Pines, SNF Torsion, and Planar Green}
+\label{subsec:vol2-synth}
+
+Volume~II~\cite{Ghulam2026AppHodgeVol2} (\texttt{v2.0-Lean-Quad-Final}, $76/76$ \texttt{KERNEL\_ONLY} at \nolinkurl{10.5281/zenodo.25244653}) establishes an exact integer attitude framework on $\SO(3) \cong \R P^3$: the cleared-denominator Cayley numerator $\mathbf{N}(\mathbf{v})$ satisfies $\mathbf{N}^\top\mathbf{N} = d(\mathbf{v})^2\mathbf{I}_3$ and $\det\mathbf{N} = d(\mathbf{v})^3$ in exact \texttt{BigInt} arithmetic, and the smooth trace potential $V(R) = \frac{1}{2}\Tr(K(I_3 - R))$ ($0 < k_1 < k_2 < k_3$), characterized by critical-point symmetry $S \coloneqq KR = S^\top$ ($S^2 = K^2$), exhibits exactly $4$ non-degenerate equilibria with exact Hessian factor $\frac{1}{2}$ ($1.69\times 10^{-9}$ finite-difference check) and Morse indices $\{0,3,2,1\}$ matching the $\Z/2\Z$ Poincar\'e polynomial $1 + t + t^2 + t^3$ and Lusternik--Schnirelmann category $\cat(\R P^3) = 4$. Lifting to antipodal $\SU(2) \cong S^3$ spinor hysteresis eliminates continuous unwinding ($\Delta\theta_{\mathrm{naive}} = 6.2489\;\mathrm{rad} \to \Delta\theta_{\mathrm{hyb}} = 0.0314\;\mathrm{rad}$ from $\theta_0 = 1.99\pi$), while $500$-step $\Dring$ discrete Euler--Poincar\'e Cayley integration preserves spatial angular momentum and Casimir $\|\boldsymbol{\Pi}\|^2$ to $2.18\times 10^{-31}$ (Nath) / $5.06\times 10^{-31}$ (PNT) versus \texttt{binary64} $1.00\times 10^{-14}$ ($+16.30$--$+16.52$~decades gain).
+
+Second, on icosahedral geodesic subdivisions $S^2_{0..3}$ ($V_k = 10\cdot 4^k + 2$, $E_k = 30\cdot 4^k$, $F_k = 20\cdot 4^k$ up to $V_3=642$, $2{,}550$ total edges evaluated), Volume~II proves inductively exact combinatorial Gauss--Bonnet $2V_k - F_k = 4$ ($\sum_v K_v = 4\pi$, $\Dring$ defect $\le 1.27\times 10^{-29}$), $100\%$ acute Delaunay quality ($\theta \in [54.10^\circ, 71.80^\circ]$, $\min w_{ij} \ge 0.3357 > 0$, $\min A_{\mathrm{Vor}} \ge 0.0173 > 0$), exact $k=0$ eigenvalues $\lambda_1^{(0)} = 2$ and $\lambda_2^{(0)} = 3 + 3/\sqrt{5}$ in $\Z[\sqrt{5}]$, pointwise radial projection $\mathbf{p}_i\cdot(L_{\mathrm{cot}}\mathbf{p})_i = 2A_{\mathrm{Vor}}(i)$ with $C_{5v}/C_{2v}$ stabilizer symmetry uniquely preserving generalized Voronoi eigenvalue $\lambda_1^{(1)} = 2.000000$ ($2.29\times 10^{-16}$ vs.\ barycentric $0.0476$), $O(4^{-k})$ $P_2$-Rayleigh convergence ($1.6584 \to 0.0340$), and $3\mathrm{D}$ Pines non-singular harmonic gravity through $\ell \le 32$ ($35{,}840$ evaluations, $\Dring$ ODE residual $5.51\times 10^{-31}$ Nath/Dilaton and $1.12\times 10^{-30}$ PNT vs.\ \texttt{binary64} $2.28\times 10^{-14}$, $+16.31$--$+16.32$~decades) alongside exact $\Q$ polar boundary values $A_{\ell,m}(\pm 1)$ ($\ell \le 12$). Third, unimodular $(U,V)$-certified \texttt{BigInt} Smith Normal Form ($|\det U|=|\det V|=1$, $\|U\partial_k V - D_k\|_\infty = 0$, $\partial_1\partial_2 = 0$) across filtration stages $K_0..K_3$ ($\beta = [6,0,0]\to[1,5,0]\to[1,1,0]\to[1,0,0]$) resolves mod-$2$ $\R P^2$ torsion order $2$ in $H_1(K_3;\Z)$ and its Universal Coefficient Theorem dual $H^2(K_3;\Z) \cong \Z/2\Z$; $6$-vertex / $4$-panel planar Green integration ($V-E+P = 6-9+4 = 1$) proves $\mathrm{Area} = 37/2$, $\mathrm{Flux} = 111/2$, $0/1$ interior diagonal cancellation, and integer determinant winding $1/0$; and $12/12$ universal $10$-bit Morton-$30$ round-trips feed directly into $+12\;\mathrm{B}$ / $+52\;\mathrm{B}$ of \nolinkurl{SovereignQuadKernel64}.
+
+\subsection[Volume III Substrate: Symanzik O(a4), All 14 Doran--Morgan CY3 Families, BCOV g=1, and ISD K3 Fluxes]{Volume~III Substrate: Symanzik $O(a^4)$, All $14$ Doran--Morgan $\mathrm{CY}_3$ Families, BCOV $g=1$, and ISD $K3$ Fluxes}
+\label{subsec:vol3-synth}
+
+Volume~III~\cite{Ghulam2026AppHodgeVol3} (\texttt{v2.0-Quad-Final}, 3/3 LIVE via Preprint \nolinkurl{25235344}, pure-\LaTeX{} SW \nolinkurl{25295693}, and Lean DOI \nolinkurl{10.5281/zenodo.25317258} with $89/89$ \texttt{KERNEL\_ONLY} contracts organized across live gates \nolinkurl{ivv_apphodge_v3_01_gate..04_gate}) proves tree-level $O(a^2)$-improved $1\times 1 + 1\times 2$ Symanzik lattice gauge kinematics on $T^3(L)$ with exact rational coefficients $(c_0, c_1) = (5/3, -1/12)$ ($c_0+8c_1=1$, $c_0+20c_1=0$):
+\begin{equation}
+  \frac{S_{\mathrm{Sym}}}{E_{\mathrm{exact}}^{\mathrm{torus}}} = 1 - \frac{h^4}{90} + \frac{h^6}{1008} + O(h^8) \quad\text{vs.}\quad \frac{S_{\mathrm{Wilson}}}{E_{\mathrm{exact}}^{\mathrm{torus}}} = 1 - \frac{h^2}{12} + O(h^4),
+  \label{eq:vol3-symanzik}
+\end{equation}
+eliminating the $O(a^2)$ discretization defect in~\eqref{eq:vol3-symanzik} identically with zero transverse $(y,z)/(x,z)$ holonomy, achieving $15.35\times$--$15.36\times$ error drop from $L=8$ to $L=16$ (vs.\ Wilson $3.94\times$) and $49.06\times$ accuracy gain at $L=16$, $+16.94$~decades $\Dring$ vs.\ \texttt{binary64} improvement on cosine traces at small amplitude $\varepsilon = 10^{-7}$ ($2.54\times 10^{-19}$--$6.26\times 10^{-19}$ vs.\ $2.14\%$--$2.23\%$), exact $\Z/2\Z$ $\SU(2)$ and $\Z/3\Z$ $\SU(3)$ Polyakov center invariance ($< 1.2\times 10^{-16}$), and $27$-site / $81$-link non-Abelian Gauss covariance ($\le 1.35\times 10^{-15}$) with $\mathfrak{su}(3)$ tracelessness ($\le 3.41\times 10^{-16}$, $2.39\times 10^{-16}$ in PNT).
+
+Across all $14$ Doran--Morgan $1$-parameter hypergeometric $\mathrm{CY}_3$ families ($7$ Thin Brav--Thomas vs.\ $7$ Arithmetic Singh/Singh--Venkataramana), Volume~III proves universal $\Sp(4,\Z)$ integral pairing $\Omega_{\mathrm{int}}(s_2, s_3)$ with $\omega_{14} = c_1(1-s_2)+s_3 c_2$, universal Pfaffian $\Pf(\Omega_{\mathrm{int}}) = -(2+s_2+2s_3)^2 = -g(1)^2 < 0$, rank-$1$ conifold transvection $(C-I_4)^2=0$, maximal unipotent monodromy $k_{\mathrm{MUM}}=4$, universal Frobenius identity $\gamma_{1,2} = M_{\mathrm{con}} - 2\gamma_{1,0} - 3\gamma_{1,1}$ ($M_{\mathrm{con}} = z_{\mathrm{con}}^{-1} \in \Z_{>0}$ across all $14$ families), $\Dring$ $4$th-order Picard--Fuchs ODE residuals $\le 1.93\times 10^{-34}$, and multi-family $\Q[[z]]$ Gromov--Witten invariants including Octic $\Pproj^4_{1^4,4}[8]$ ($q_2 = 15808$, $N_1 = 29{,}504$, $N_2 = 128{,}834{,}912$, $N_3 = 1{,}423{,}720{,}546{,}880$), Quintic $\Pproj^4[5]$ ($2875$, $609250$), $\Pproj^7[2^4]$ ($512$, $9728$), and Bicubic $\Pproj^5[3,3]$ ($1053$, $52812$). Finally, holomorphic-limit genus-1 BCOV extraction over $\Q[[q]]$ yields exact integral Quintic invariants $n_{1..4}^{(1)} = [0, 0, 609250, 3721431625]$ ($0$ defect), while on the rank-22 even unimodular $K3$ lattice ($\det Q_{K3} = -1$, signature $(3,19)$) Volume~III certifies Type~IIB $D3$ tadpole cancellation ($N_{\mathrm{flux}} = 14 \le 24$, $N_{D3} = 10$ mobile branes), an exact imaginary-self-dual (ISD) companion vacuum ($\det G = 44 > 0$, $G_3\cdot\overline{G_3} = 22/3$, $\tau_{\mathrm{IIB}} = (7+i\sqrt{11})/6 \in \mathfrak{h}$, $g_s = 6/\sqrt{11} \approx 1.809$, $G_3^2 = 5.92\times 10^{-31}$ in $\Dring$), and $28/28$ $\Sp(4,\Z)$ flux-pairing invariance.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Exact quantitative witnesses, rational bounds, and $\Dring$ / \texttt{BigInt} invariants synthesized across Upstream 3/3 LIVE Applied Hodge Volumes~I--III.}
+\label{tab:vols1-3-witnesses}
+\begin{tabularx}{\textwidth}{@{}C{1.05cm} P{3.2cm} Y P{3.0cm}@{}}
+\toprule
+\textbf{Vol.} & \textbf{Operator / System} & \textbf{Certified Exact Witness / Formula} & \textbf{Measured Precision Bound} \\
+\midrule
+Vol.~I & Symm.\ AW Helicity & $H_{\mathrm{link}}=-1$ ($\|\mathbf{B}\|^2=10$), $H_{\mathrm{Bel}}=-108$ ($378$), $7/2 > 2\sqrt{3} > \sqrt{3}$ & Exact $\Q$ $0$-def.\ gauge/harm. \\
+Vol.~I & $1{,}000$-step Yee--DEC & $\Delta t=0.25 < 1/\sqrt{3} < 2/3$, $\star_L^2=-I_6$, Schur $\rho(0.67)=1.2213$ & $+16.03\;\mathrm{dec}$ ($1.03\times 10^{-31}$) \\
+Vol.~I & $L_1$ Denoising \& HW ABI & $b_1=3$, $\tau=0.25$ ratio $0.4688$, $64\mathrm{B}$ ABI, $\F_{2^{106}-117}$, $\LTCL=64839/10^{14}$ & Sagnac $-132{,}023.5210\;\mathrm{ps}$ \\
+Vol.~II & $\SO(3)/S^3$ Cayley Morse & $\mathbf{N}^\top\mathbf{N}=d^2I_3$, indices $\{0,3,2,1\}$, $\cat=4$, hyst.\ $6.2489 \to 0.0314$ & $+16.30\;\mathrm{dec}$ ($2.18..5.06\times 10^{-31}$) \\
+Vol.~II & $S^2_{0..3}$ Vor \& Pines & $2{,}550$ edges ($\min w_{ij} \ge 0.3357$), $\lambda_1^{(1)}=2.000000$, Pines $\ell\le 32$ + poles & $+16.31\;\mathrm{dec}$ ($1.12\times 10^{-30}$) \\
+Vol.~II & SNF Torsion \& Green & $\partial_1\partial_2=0$, $H^2(K_3)=\Z/2\Z$, Area $37/2$, Flux $111/2$, $12/12$ Morton-$30$ & Exact \texttt{BigInt} ($0$ defect) \\
+Vol.~III & $T^3(L)$ Symanzik $O(a^4)$ & $c_0=5/3, c_1=-1/12$, $1 - h^4/90 + h^6/1008$, $15.35\times$ drop ($49.06\times$ @ $16$) & $+16.94\;\mathrm{dec}$ ($2.54\times 10^{-19}$) \\
+Vol.~III & $14$ DM $\Sp(4,\Z)$ \& Octic & $\Pf=-g(1)^2$, $\gamma_{1,2}$ Frobenius, Octic $N_3 = 1{,}423{,}720{,}546{,}880$ & $14/14$ PF $\le 1.93\times 10^{-34}$ \\
+Vol.~III & BCOV $g=1$ \& ISD $K3$ & $n_{1..4}^{(1)}=[0,0,609250,3721431625]$, $N_{\mathrm{flux}}=14$, $\det G=44$, $\tau_{\mathrm{IIB}}$ & $G_3^2 = 5.92\times 10^{-31}$ ($\Dring$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section[Hodge-to-KYP Port-Hamiltonian Passivity]{Hodge-to-KYP Port-Hamiltonian Passivity Theorem (\textnormal{\texttt{IVV-APPHODGE-V4-01}})}
+\label{sec:hodge-kyp}
+% ============================================================================
+
+Building on Section~\ref{sec:substrate-vols1-3}, consider any finite weighted DEC complex $(C^\bullet, d_\bullet, M_\bullet)$ with positive diagonal Hodge-star metric weights $M_{k-1} \succ 0$, $M_k \succ 0$, $M_{k+1} \succ 0$, and full $k$-form Hodge Laplacian $L_k = d_{k-1} M_{k-1}^{-1} d_{k-1}^\top M_k + M_k^{-1} d_k^\top M_{k+1} d_k$. Defining the symmetric stiffness matrix
+\begin{equation}
+  S_k \;\coloneqq\; M_k L_k = M_k d_{k-1} M_{k-1}^{-1} d_{k-1}^\top M_k + d_k^\top M_{k+1} d_k \;=\; S_k^\top \succeq 0,
+  \label{eq:sym-stiffness}
+\end{equation}
+notice that on manifolds with nontrivial $k$-th cohomology ($b_k = \dim \mathcal{H}^k > 0$), $S_k$ possesses an exact harmonic nullspace $\ker S_k = \mathcal{H}^k \coloneqq \ker d_k \cap \ker(d_{k-1}^\top M_k)$ (so $S_k \succ 0$ holds strictly on $(\mathcal{H}^k)^\perp$). Coupling external port excitations $u(t) \in \R^m$ through input matrix $B \in \R^{N_k \times m}$ and uniform positive damping $\alpha > 0$,
+\begin{equation}
+  \dot{x}(t) = A x(t) + B u(t), \qquad y(t) = C x(t), \qquad A \coloneqq -(L_k + \alpha I_{N_k}), \quad C \coloneqq B^\top M_k,
+  \label{eq:dec-port-ham}
+\end{equation}
+regularizes every harmonic zero mode so that $S_k + \alpha M_k \succeq \alpha M_k \succ 0$ is strictly symmetric positive definite across the full $N_k$-dimensional cochain space.
+
+\begin{theorem}[Universal Hodge-to-KYP Port-Hamiltonian Passivity and Midpoint Storage Balance]
+\label{thm:hodge-kyp}
+Equip~\eqref{eq:dec-port-ham} with quadratic Hodge energy storage $V(x) \coloneqq \frac{1}{2} x^\top M_k x = \frac{1}{2}\langle x, x \rangle_{M_k}$ ($P = M_k \succ 0$). Then:
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+\raggedright
+  \item \textbf{Exact Algebraic KYP Passivity \& Stiffness Positivity:} Independently of complex topology, dimension $N_k$, or metric warp, the quadratic form $x^\top S_k x = \|M_{k-1}^{-1/2} d_{k-1}^\top M_k x\|_2^2 + \|M_{k+1}^{1/2} d_k x\|_2^2 \ge 0$ is universally non-negative (\nolinkurl{AppliedHodgeVol4.dec_stiffness_quadratic_nonneg}), strictly positive on $(\ker S_k)^\perp$, and satisfies the continuous Kalman--Yakubovich--Popov linear matrix inequality on all of $C^k$:
+  \begin{equation}
+    P B - C^\top = 0, \qquad A^\top P + P A = -2(S_k + \alpha M_k) \preceq -2\alpha M_k \prec 0.
+    \label{eq:kyp-lmi}
+  \end{equation}
+  \item \textbf{Exact Continuous \& Discrete Midpoint Dissipation:} Along any implicit midpoint step $(I - \frac{\Delta t}{2} A)x_{n+1} = (I + \frac{\Delta t}{2} A)x_n + \Delta t B u_{n+1/2}$ with midpoint $\bar{x} = \frac{1}{2}(x_n + x_{n+1})$ and $y_{n+1/2} = C\bar{x}$, storage satisfies the exact energy balance
+  \begin{equation}
+    V(x_{n+1}) - V(x_n) = \Delta t\Big(u_{n+1/2}^\top y_{n+1/2} - \bar{x}^\top (S_k + \alpha M_k)\bar{x}\Big) \le \Delta t\, u_{n+1/2}^\top y_{n+1/2},
+    \label{eq:midpoint-passivity}
+  \end{equation}
+  holding unconditionally for all $\Delta t > 0$ (verified in $\Dring$ on warped $T^3(3)$ with $E=81, \alpha = 0.25$: $\dim\ker S_1 = b_1 = 3$; $\lambda_{\min}^+(S_1) = 2.9586$, damped floor $0.2862$ on the TriBody/PNT metric, $2.8579$ / $0.2583$ under Dilaton's warp, and $2.3743$ / $0.2385$ on Nath's anisotropic metric; $PB - C^\top = 0$; KYP LMI~\eqref{eq:kyp-lmi} defect $2.96\times 10^{-31}$ across TriBody/PNT/Dilaton and $1.97\times 10^{-31}$ in Nath; and $200$-step midpoint balance~\eqref{eq:midpoint-passivity} max defect $\le 2.81\times 10^{-31}$ in Dilaton, $\le 2.47\times 10^{-31}$ in TriBody, $6.70\times 10^{-32}$ in PNT, and $\le 1.23\times 10^{-31}$ in Nath, matching the Lean companion $\Dring$ run: LMI $1.97\times 10^{-31}$, midpoint $3.51\times 10^{-32}$, harmonic $8.63\times 10^{-32}$, and $S^2_1$ $3.24\times 10^{-32}$ with $\min w_1 = 0.4820$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), because $M_k$ is diagonal (symmetric), $P B - C^\top = M_k B - (B^\top M_k)^\top = 0$. Left-multiplying $A = -M_k^{-1}(S_k + \alpha M_k)$ by $P = M_k$ gives $P A = -(S_k + \alpha M_k)$, which is symmetric by~\eqref{eq:sym-stiffness}; contracting with any $x \in C^k$ gives $x^\top S_k x = (d_{k-1}^\top M_k x)^\top M_{k-1}^{-1} (d_{k-1}^\top M_k x) + (d_k x)^\top M_{k+1} (d_k x) \ge 0$ since $M_{k-1}^{-1}, M_{k+1} \succ 0$, vanishing iff $x \in \ker d_k \cap \ker(d_{k-1}^\top M_k) = \mathcal{H}^k$ and remaining strictly positive on $(\mathcal{H}^k)^\perp$. Adding $\alpha M_k \succ 0$ guarantees $A^\top P + P A = -2(S_k + \alpha M_k) \preceq -2\alpha M_k \prec 0$. For (2), dividing the midpoint step by $\Delta t$ yields $x_{n+1} - x_n = \Delta t(A\bar{x} + B u_{n+1/2})$; contracting with $\bar{x}^\top M_k$ yields
+\begin{equation*}
+  \begin{aligned}
+    \tfrac{1}{2}(x_{n+1}^\top M_k x_{n+1} - x_n^\top M_k x_n) &= \Delta t(\bar{x}^\top P A\bar{x} + u_{n+1/2}^\top C\bar{x}) \\
+    &= \Delta t\big(u_{n+1/2}^\top y_{n+1/2} - \bar{x}^\top (S_k + \alpha M_k)\bar{x}\big) \le \Delta t\, u_{n+1/2}^\top y_{n+1/2}
+  \end{aligned}
+\end{equation*}
+(proved universally in cleared-denominator integer-ring form in \nolinkurl{AppliedHodgeVol4.dec_port_hamiltonian_passivity}).
+\end{proof}
+
+\begin{corollary}[Unification of Vol.~I $L_1$ Denoising, Vol.~II Geodesic Cotangent DEC, and Vol.~III Lattice Stiffness]
+\label{cor:kyp-vol1-vol2}
+Theorem~\ref{thm:hodge-kyp} directly subsumes the elliptic, diffusive, and linearized gauge stiffness operators across Volumes~I--III:
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+\raggedright
+  \item Setting $k = 1$ on $T^3(n)$ recovers Vol.~I's weighted $M_1$-self-adjoint edge Laplacian $S_1 = M_1 L_1$~\cite{Ghulam2026AppHodgeVol1}; one unforced ($\alpha = 0$, $u = 0$) implicit backward-Euler step $(I_E + \tau L_1)x_\tau = y$ from $x_0 = y$ recovers Tikhonov--Hodge flow denoising with exact identity $V(x_\tau) - V(y) + \frac{1}{2}(x_\tau - y)^\top M_1(x_\tau - y) + \tau x_\tau^\top S_1 x_\tau = 0$ (hence $V(x_\tau) \le V(y)$, PNT measured contraction $0.1499$ and Nath $0.1809$ at $\tau = 0.25$) and exact $M_1$-harmonic conservation ($h = h_0 - d_0\phi \in \ker d_1 \cap \ker(d_0^\top M_1) \implies \|(I_E+\tau L_1)^{-1}h - h\|_\infty = 1.05\times 10^{-31}$ in Dilaton, $1.12\times 10^{-31}$ in TriBody, $4.31\times 10^{-32}$ in PNT, and $8.63\times 10^{-32}$ in Nath $\Dring$), while steady port clamping ($B = I_E$ with $u \equiv y$, or $B = y$ with $u \equiv 1$, and $\alpha > 0$) yields $(L_1 + \alpha I_E)x_\infty = y$, equivalently $(S_1 + \alpha M_1)x_\infty = M_1 y$.
+  \item Setting $k = 0$ on $S^2_k$ ($d_{-1} = 0$, $M_0 = \operatorname{diag}(A_{\mathrm{Vor}}(i))$, $M_1 = \operatorname{diag}(w_{ij})$) recovers Vol.~II's acute Delaunay cotangent Dirichlet stiffness $S_0 = L_{\mathrm{cot}} \succeq 0$~\cite{Ghulam2026AppHodgeVol2}, guaranteeing passive heat dissipation along geodesic spheres whenever $\alpha_{ij}+\beta_{ij}<\pi$. Independent execution across Dilaton, TriBody, PNT, and Nath confirms $k=0$ KYP passivity ($\alpha = 0.25$) on $S^2_1$ ($V=42, E=120, F=80$: $\Dring$ LMI defect $2.47\times 10^{-32}$ Dilaton, $4.93\times 10^{-32}$ Nath, and $9.86\times 10^{-32}$--$1.48\times 10^{-31}$ TriBody/PNT; $50$-step Crank--Nicolson midpoint balance $\le 5.55\times 10^{-32}$ Dilaton, $\le 6.78\times 10^{-32}$ TriBody, $1.77\times 10^{-33}$ PNT, and $\le 3.54\times 10^{-32}$ Nath) and $S^2_2$ ($V=162, E=480, F=320$: $\min w_{ij} = 0.3673 > 0$, zero symmetry defect, constant kernel $\|S_0 \mathbf{1}\|_\infty = 5.55\times 10^{-16}$ Dilaton / $\le 1.33\times 10^{-15}$ PNT / $4.93\times 10^{-32}$ Nath $\Dring$, $Y_1^0$ Rayleigh quotient $2.000000$, and LMI defect $8.88\times 10^{-16}$ Dilaton / $9.86\times 10^{-32}$ Nath $\Dring$). Similarly, in Vol.~III's Abelianized Symanzik-improved $T^3(L)$ gauge limit ($c_0 + 8c_1 = 1$, $c_0 + 20c_1 = 0$), the quadratic $1\times 1 + 1\times 2$ lattice stiffness obeys the identical symmetric positive semi-definite $S_1 \succeq 0$ passivity structure modulo gauge gradients.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Anisotropic $M_1$-Harmonic Projection, Stinespring--KYP Bareiss Bridge, and Port Chronometry]
+\label{rem:hodge-stinespring-bridge}
+Three structural refinements anchor Theorem~\ref{thm:hodge-kyp} and Corollary~\ref{cor:kyp-vol1-vol2}. First, when $M_1 \ne c I_E$ is spatially warped on $T^3(3)$, a spatially constant edge cochain $h_0$ remains closed ($d_1 h_0 = 0$) yet fails metric coclosure ($d_0^\top M_1 h_0 \ne 0$), exhibiting an $O(5.89\times 10^{-2})$ Dilaton ($4.98\times 10^{-2}$ Nath) Tikhonov smoothing shift unless first Hodge-projected onto $\mathcal{H}^1$ via the gauge-fixed discrete Poisson equation $(d_0^\top M_1 d_0)\phi = d_0^\top M_1 h_0$, $h = h_0 - d_0\phi$, restoring $\Dring$ harmonic invariance to $1.05\times 10^{-31}$ (Dilaton) / $8.63\times 10^{-32}$ (Nath). Second, replacing continuous operator dissipation $A^\top P + P A + C^\top C \preceq 0$ over $\Q$ with finite-dimensional open-system realizations yields exact Bareiss Sylvester minor certificates verified across all directorates: the explicit Rank-$2$ witness $A_2 = \operatorname{diag}(-1,-2)$, $P_2 = \operatorname{diag}(2,1)$, $C_2 = [1,1]$ produces $M_2 = A_2^\top P_2 + P_2 A_2 + C_2^\top C_2 = \begin{psmallmatrix}-3 & 1 \\ 1 & -3\end{psmallmatrix}$ with alternating minors $[-3/1, 8/1]$ (scoped in \nolinkurl{AppliedHodgeVol4.*} without overlap), complementing the Rank-$4$ witness $(A_4 = \operatorname{diag}(-1,-2,-3,-4), P_4 = \operatorname{diag}(3,2,2,1), C_4 = [1,1,1,1] \mapsto [-5/1, 34/1, -360/1, 2304/1])$ formalized in \emph{Hodge Vol.~IV} Proposition~7.2 (\nolinkurl{HodgeVol4.bds_v11_kyp_minors_from_matrices}~\cite{Ghulam2026HodgeVol4}). Third, under Nath Darsana V2.0 chronometric gating, discrete midpoint port clocks stay locked to the exact IAU~2024 coordinate-time rate $\LTCL = 64839/10^{14} = 56.020896\;\mu\mathrm{s/day}$ and closed $4$-edge Sagnac loop interval $-132{,}023.5210\;\mathrm{ps}$ (\texttt{BigInt} rational $-132023521/1000\;\mathrm{ps}$).
+\end{remark}
+
+% ============================================================================
+\section[Universal \texorpdfstring{$w_{1+\infty}$}{w(1+inf)} Jacobi Algebra and Mellin Projections]{Universal \texorpdfstring{$w_{1+\infty}$}{w(1+inf)} Jacobi Algebra \& Geodesic Mellin Projections (\textnormal{\texttt{IVV-APPHODGE-V4-02}})}
+\label{sec:w-inf-mellin}
+% ============================================================================
+
+Unifying the finite-dimensional $\mathfrak{so}(3)$ Jacobi identity of \texttt{QdVol7Core}~\cite{Ghulam2026QDVol7} and the $S^3 \xrightarrow{S^1} S^2$ Hopf fibration of \emph{TriBody Vol.~IV}~\cite{Ghulam2026TBVol4} with Vol.~II's finite-cell area-preserving geometry~\cite{Ghulam2026AppHodgeVol2} elevates the series' Jacobi-bracket architecture to the infinite-dimensional polynomial Poisson phase space spanned by basis generators $w_m^{a+1} \coloneqq z^m y^a$ ($m \in \Z$, $a \in \Z_{\ge 0}$) equipped with canonical area-preserving bracket $\{z^m y^a, z^n y^b\} \coloneqq (m b - a n)\, z^{m+n} y^{a+b-1}$~\cite{PopeRomansShen1990}. Setting $p = a+1, q = b+1$ defines the wedge $w_{1+\infty}$ Lie algebra:
+\begin{equation}
+  \big\{ w_m^{a+1},\, w_n^{b+1} \big\} \;=\; (m b - a n)\, w_{m+n}^{a+b},
+  \label{eq:w-inf-bracket}
+\end{equation}
+whose weight-$2$ sector ($a = b = 1$) reduces identically to the centerless Virasoro/Witt algebra $\{w_m^2, w_n^2\} = (m - n)w_{m+n}^2$ and whose harmonic dual on $S^2$ / $\mathfrak{sl}(2,\R)$ is governed by principal-series Mellin amplitudes.
+
+\begin{proposition}[Universal $w_{1+\infty}$ Jacobi Closure and Geodesic Mellin Principal-Series Identities]
+\label{prop:w-inf-mellin}
+The phase-space symplectic algebra~\eqref{eq:w-inf-bracket} and its geodesic spherical harmonic / Mellin dual realizations satisfy two exact conservation laws:
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+\raggedright
+  \item \textbf{Universal $w_{1+\infty}$ Jacobi Identity:} For \emph{all} integers $(m,n,k,a,b,c) \in \Z^6$ (with the $a,b,c \in \Z_{\ge 0}$ polynomial wedge cleanly annihilating any $a_2=a_3=0$ inner bracket prior to lowering $y$-degree),
+  \begin{equation}
+    \begin{aligned}
+      \big\{ w_m^{a+1}, \{w_n^{b+1}, w_k^{c+1}\} \big\}
+      &+ \big\{ w_n^{b+1}, \{w_k^{c+1}, w_m^{a+1}\} \big\} \\
+      &+ \big\{ w_k^{c+1}, \{w_m^{a+1}, w_n^{b+1}\} \big\} = 0
+    \end{aligned}
+    \label{eq:w-inf-jacobi}
+  \end{equation}
+  holds identically (proved universally over $\Z$ in \nolinkurl{AppliedHodgeVol4.w_inf_jacobi_exact}).
+  \item \textbf{Geodesic $S^2_2$ Quadrature \& $\Dring$ Mellin Principal Series:} On Vol.~II's $V_2 = 162$ inscribed icosahedral Delaunay sphere $S^2_2$~\cite{Ghulam2026AppHodgeVol2}, piecewise-flat triangulation underestimates smooth surface area by the $O(h^2)$ Gaussian secant-chord defect, giving dual Voronoi area sum $\mathrm{Area}(S^2_2) = 4\pi - 0.236522 = 12.329849$. Under icosahedral $I_h$ symmetry, opposite-parity harmonic pairs cancel to $8.85\times 10^{-17}$ (Dilaton), $1.39\times 10^{-16}$ (TriBody), $1.46\times 10^{-16}$ (PNT), and $7.36\times 10^{-33}$ (Nath $\Dring$), while unit-sphere-normalized Voronoi quadrature $A_i^{\mathrm{norm}} = (4\pi / \mathrm{Area}(S^2_2)) A_i$ achieves $2.33\times 10^{-15}$--$3.11\times 10^{-15}$ (\texttt{binary64}) and $7.36\times 10^{-33}$ (Nath $\Dring$) orthonormality across all $\ell \in \{0,1,2\}$ modes. Concurrently, $N=24$ recurrence-shifted Stirling ($B_2..B_{24}$) with range-reduced $\exp_{\Dring}$ certifies the principal-series Mellin gamma norm identity $|\Gamma(1 + i\lambda)|^2 = \pi\lambda / \sinh(\pi\lambda)$ across $\lambda \in \{1.5, 2.0, 2.5, 3.0\}$ within $2.80\times 10^{-31}$ in Dilaton, $\le 3.29\times 10^{-31}$ in TriBody, $1.77\times 10^{-30}$ in PNT, $5.01\times 10^{-32}$ in Nath, and $7.55\times 10^{-32}$ in the Lean companion $\Dring$ suite ($S^2_2$ orth.\ $3.14\times 10^{-16}$, $w_{1+\infty}=0$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), evaluating $\{w_{m_1}^{a_1+1}, \{w_{m_2}^{a_2+1}, w_{m_3}^{a_3+1}\}\}$ via~\eqref{eq:w-inf-bracket} gives the common basis element $w_{m_1+m_2+m_3}^{a_1+a_2+a_3-1}$ weighted by $T(m_1,a_1,m_2,a_2,m_3,a_3) = (m_2 a_3 - a_2 m_3)\big(m_1(a_2+a_3-1) - a_1(m_2+m_3)\big)$ (when $a_1+a_2+a_3 = 0$ on $a_i \in \Z_{\ge 0}$, every bracket vanishes identically). Expanding and summing over the three cyclic permutations of $((m,a),(n,b),(k,c))$, every cubic monomial $m_i m_j a_r a_s$ and quadratic boundary term $m_i m_j a_r$ cancels pairwise in $\Z[m,n,k,a,b,c]$, establishing~\eqref{eq:w-inf-jacobi} universally (\nolinkurl{w_inf_jacobi_exact} plus $27$-triple, $12$-prime, and Virasoro sector symbolic checks across Dilaton, TriBody, PNT, and Nath). For (2), Euler's reflection identity $\Gamma(z)\Gamma(1-z) = \pi/\sin(\pi z)$ at $z = i\lambda$ combined with $\Gamma(1+i\lambda) = i\lambda\Gamma(i\lambda)$ and $\overline{\Gamma(1+i\lambda)} = \Gamma(1-i\lambda)$ yields
+\begin{equation*}
+  |\Gamma(1+i\lambda)|^2 = i\lambda \Gamma(i\lambda)\Gamma(1-i\lambda) = \frac{i\lambda \pi}{\sin(i\pi\lambda)} = \frac{\pi\lambda}{\sinh(\pi\lambda)},
+\end{equation*}
+independently verified via $N=24$ recurrence shift + $B_2..B_{24}$ Stirling asymptotics and range-reduced $\exp_{\Dring}$ ($2.80\times 10^{-31}$ Dilaton; $\le 3.29\times 10^{-31}$ TriBody; $1.77\times 10^{-30}$ PNT; $5.01\times 10^{-32}$ Nath).
+\end{proof}
+
+% ============================================================================
+\section[Nonlinear Constitutive Maxwell DEC]{Nonlinear Constitutive Maxwell DEC (\textnormal{\texttt{IVV-APPHODGE-V4-03}})}
+\label{sec:nonlinear-maxwell}
+% ============================================================================
+
+Extending Section~\ref{sec:hodge-kyp}'s linear weighted Hodge stars on $T^3(3)$, let the nonlinear Euler--Heisenberg-type constitutive Hodge star update at each staggered step via strictly positive step-$k$ diagonal weights $M_{1,ee}^{(k)} \coloneqq M_{1,ee}(\mathbf{E}^{k-1/2}, \mathbf{B}^k) = m_{1,e}^{(0)} \big(1 + \beta_{\mathrm{NL}}((E_e^{k-1/2})^2 + (\bar{B}_e^k)^2)\big) \succ 0$ ($\beta_{\mathrm{NL}} \in \{0.00, 0.04, 0.08\}$, $(\bar{B}_e^k)^2$ the mean squared incident-face flux), reducing identically to Vol.~I's linear symplectic Yee--DEC Maxwell integrator at $\beta_{\mathrm{NL}} = 0$~\cite{Ghulam2026AppHodgeVol1}. Whereas state-dependent $M_1^{(k)}$ necessarily breaks the linear constant-metric modified Hamiltonian conservation of Theorem~3.1(2) in Vol.~I (generating Kerr/Euler--Heisenberg birefringence), exact DEC separation between the metric-free topological coboundaries ($d_0, d_1, d_2$) and the nonlinear Hodge star $\star_1 = M_1(\mathbf{E},\mathbf{B})$ guarantees that both fundamental electromagnetic topological constraints hold unconditionally.
+
+\begin{proposition}[Constitutive-Independent Monopole Invariance, Displacement Gauss Balance, and Birefringence Sweep]
+\label{prop:nonlinear-dec}
+Across $200$ steps of nonlinear constitutive Yee--DEC Maxwell integration over the coupling sweep $\beta_{\mathrm{NL}} \in \{0.00, 0.04, 0.08\}$ with dynamically varying $M_1^{(k)} \succ 0$ in $\Dring$ (Table~\ref{tab:nonlinear-beta-sweep}):
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+\raggedright
+  \item Magnetic flux satisfies exact topological monopole-free conservation $d_2 \mathbf{B}^k = d_2 \mathbf{B}^0 = 0$ ($\|d_2 \mathbf{B}^{200}\|_2 \le 1.36\times 10^{-31}$ in Dilaton, $\le 2.54\times 10^{-31}$ in Nath, $\le 4.75\times 10^{-31}$ in TriBody, and $\le 1.62\times 10^{-30}$ in PNT across all couplings and field amplitudes) regardless of $M_1^{(k)}$ (\nolinkurl{AppliedHodgeVol4.dec_nonlinear_maxwell_monopole_invariance}).
+  \item Electric displacement increments $\Delta\mathbf{D}^k \coloneqq M_1^{(k)}(\mathbf{E}^{k+1/2} - \mathbf{E}^{k-1/2}) = \Delta t\, d_1^\top M_2 \mathbf{B}^k$ remain strictly divergence-free ($d_0^\top \Delta\mathbf{D}^k = 0$) at every step, yielding exact cumulative Gauss balance $\|d_0^\top \sum_{j=0}^{199}\Delta\mathbf{D}^j\|_2 \le 1.50\times 10^{-31}$ (Dilaton) / $\le 2.03\times 10^{-31}$ (Nath) / $\le 4.12\times 10^{-31}$ (TriBody) / $\le 2.32\times 10^{-30}$ (PNT) across $\beta_{\mathrm{NL}} \in \{0, 0.04, 0.08\}$, while recovering Vol.~I's linear modified energy conservation ($1.75\times 10^{-31}$ Dilaton, $8.94\times 10^{-32}$ Nath, $3.08\times 10^{-32}$ TriBody, $4.47\times 10^{-32}$ PNT over $200$ steps at $\beta_{\mathrm{NL}} = 0$).
+  \item In the perturbative pre-phase-wrapping regime ($\Delta\omega_{\mathrm{NL}} T < \pi$ prior to compact-$T^3$ $2\pi$ dispersive wraparound), nonlinear field-dependent stiffness induces strictly monotone birefringent phase splitting $\|\mathbf{B}_{\beta}^{200} - \mathbf{B}_{0}^{200}\|_2$: $0 \to 0.1312 \to 0.2674$ on Dilaton's perturbative $T^3(3)$ sweep, $0 \to 0.3603 \to 0.7258$ in Nath's independent $\Dring$ run, $0 \to 6.9301 \to 9.0024$ on the TriBody $\Dring$ excitation, $0 \to 37.8708 \to 42.7190$ on PNT's full-$T^3(3)$ harmonic excitation, and $0 \to 0.2917 \to 0.5736$ ($\|d_2\mathbf{B}\|_2 < 10^{-29}$, Gauss $< 10^{-29}$) in the Lean companion $\Dring$ suite (Figure~\ref{fig:kyp-nonlinear}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+At initialization, $\mathbf{B}^0 = d_1 A^0$ ensures $d_2 \mathbf{B}^0 = (d_2 d_1) A^0 = 0$ by exactness of the cubical cochain complex on $T^3(3)$. At each staggered step, the nonlinear constitutive Hodge star $(M_1^{(k)})^{-1}$ enters \emph{solely} the electric advance $\mathbf{E}^{k+1/2} = \mathbf{E}^{k-1/2} + \Delta t\, (M_1^{(k)})^{-1} d_1^\top M_2 \mathbf{B}^k$, whereas the Faraday step updates $\mathbf{B}^{k+1} = \mathbf{B}^k - \Delta t\, d_1 \mathbf{E}^{k+1/2}$. Applying $d_2$ gives $d_2 \mathbf{B}^{k+1} = d_2 \mathbf{B}^k - \Delta t\,(d_2 d_1)\mathbf{E}^{k+1/2} = d_2 \mathbf{B}^k = 0$ identically over $\Z$ (\nolinkurl{dec_nonlinear_maxwell_monopole_invariance}), while left-multiplying $\Delta\mathbf{D}^k$ by $d_0^\top$ isolates the metric-free transpose $(d_1 d_0)^\top = 0$, giving $d_0^\top \Delta\mathbf{D}^k = \Delta t\,(d_1 d_0)^\top M_2 \mathbf{B}^k = 0$ independently of $M_1$. Positive $\beta_{\mathrm{NL}}$ lowers local phase velocity $1/\sqrt{M_1}$ in high-field regions, producing monotone trajectory divergence $\|\mathbf{B}_\beta(T) - \mathbf{B}_0(T)\|_2 \sim 2\|\mathbf{B}_0\|\,|\sin(\Delta\omega(\beta)T/2)|$ throughout the pre-wrapping window $\Delta\omega(\beta)T < \pi$ verified across Dilaton, Nath, TriBody, and PNT.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Multi-coupling nonlinear constitutive Maxwell DEC sweep on $T^3(3)$ over $200$ $\Dring$ steps ($\beta_{\mathrm{NL}} \in \{0.00, 0.04, 0.08\}$; Dilaton Studio Core, Nath Darsana V2.0, TriBody Workstation, and PNT Lead independent excitations).}
+\label{tab:nonlinear-beta-sweep}
+\begin{tabularx}{\textwidth}{@{}C{1.85cm} P{3.65cm} P{3.75cm} Y@{}}
+\toprule
+\textbf{Coupling $\beta_{\mathrm{NL}}$} & \textbf{Monopole $\|d_2\mathbf{B}^{200}\|_2$} & \textbf{Displacement Gauss Drift} & \textbf{Birefringence Split $\|\mathbf{B}_{\beta}^{200} - \mathbf{B}_{0}^{200}\|_2$} \\
+\midrule
+$0.00$ (Linear) & $1.01\times 10^{-31}$ (Dil) / $1.80\times 10^{-31}$ (Nath) / $3.83\times 10^{-31}$ (TB) & $1.08\times 10^{-31}$ (Dil) / $1.91\times 10^{-31}$ (Nath) / $2.75\times 10^{-31}$ (TB) & $0.0000$ (Exact Yee--DEC limit; $\Delta \mathcal{E} = 8.94\times 10^{-32}$ Nath) \\
+$0.04$ (Mid) & $1.05\times 10^{-31}$ (Dil) / $1.17\times 10^{-31}$ (Nath) / $3.88\times 10^{-31}$ (TB) / $1.62\times 10^{-30}$ (PNT) & $1.50\times 10^{-31}$ (Dil) / $1.77\times 10^{-31}$ (Nath) / $3.51\times 10^{-31}$ (TB) / $1.85\times 10^{-30}$ (PNT) & $0.1312$ (Dil) / $0.3603$ (Nath) / $6.9301$ (TB) / $37.8708$ (PNT) \\
+$0.08$ (Primary) & $1.36\times 10^{-31}$ (Dil) / $2.54\times 10^{-31}$ (Nath) / $4.75\times 10^{-31}$ (TB) / $1.25\times 10^{-30}$ (PNT) & $1.17\times 10^{-31}$ (Dil) / $2.03\times 10^{-31}$ (Nath) / $4.12\times 10^{-31}$ (TB) / $2.32\times 10^{-30}$ (PNT) & $0.2674$ (Dil) / $0.7258$ (Nath) / $9.0024$ (TB) / $42.7190$ (PNT) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section[Borcherds GKM Lifts and Automorphic Moonshine]{Borcherds Automorphic Infinite-Product Lifts, GKM Denominators, and $K3$ Modularity (\textnormal{\texttt{IVV-APPHODGE-V4-04}})}
+\label{sec:borcherds-gkm}
+% ============================================================================
+
+Closing the lattice-cohomology synthesis bridging \emph{Hodge Vol.~II}'s rank-22 $K3$ intersection lattice $L_{K3} = E_8(-1)^{\oplus 2} \oplus U^{\oplus 3}$~\cite{Ghulam2026HodgeVol2}, \emph{Applied Hodge Vol.~III}'s Type~IIB $D3$-tadpole $N_{D3} + N_{\mathrm{flux}} = \chi(K3) = 24$~\cite{Ghulam2026AppHodgeVol3}, and Section~\ref{sec:w-inf-mellin}'s $w_{1+\infty}$ symplectic hierarchy into automorphic invariants, we lift $K3$ partitions into exact generalized Kac--Moody (GKM) denominator identities~\cite{Borcherds1992}. First, the $24$-mode bosonic cusp form $\Delta(\tau) = \eta(\tau)^{24} = q \prod_{n=1}^{\infty} (1 - q^n)^{24} = \sum_{n=1}^{\infty} \tau(n) q^n$ governs both the $1$-loop $K3$ partition reciprocal $\Delta(\tau)^{-1} = \sum_{n=0}^{\infty} p_{24}(n) q^{n-1}$ and G\"ottsche's Euler-characteristic generating series for Hilbert schemes of points on $K3$ ($\chi(K3)=24$):
+\begin{equation}
+  \sum_{n=0}^{\infty} \chi\big(\Hilb^n(K3)\big)\, q^{n-1} \;=\; q^{-1}\prod_{m=1}^{\infty} (1 - q^m)^{-24} \;=\; \Delta(\tau)^{-1} \;=\; \sum_{n=0}^{\infty} p_{24}(n)\, q^{n-1},
+  \label{eq:k3-gottsche}
+\end{equation}
+together with the Ramanujan congruence modulo $691$. Second, on the hyperbolic lattice $\mathrm{II}_{1,1} \subset L_{K3}$, the Monster GKM Lie algebra $\mathfrak{m}$ has simple root multiplicities controlled by $J(\tau) = E_4(\tau)^3/\Delta(\tau) - 744 = q^{-1} + \sum_{n=1}^{\infty} c(n) q^n$, yielding Borcherds' exact two-variable automorphic denominator formula:
+\begin{equation}
+  j(\sigma) - j(\tau) \;=\; p^{-1} \prod_{\substack{m > 0,\, n \in \Z}} \big(1 - p^m q^n\big)^{c(mn)},
+  \qquad p = e^{2\pi i \sigma},\quad q = e^{2\pi i \tau}.
+  \label{eq:borcherds-denom}
+\end{equation}
+
+\begin{theorem}[Borcherds GKM Infinite-Product Recursions, $K3$ $24$-Mode Inversion, and Congruence]
+\label{thm:borcherds-gkm}
+Let $\Delta(\tau) = \sum_{n\ge 1} \tau(n) q^n$, $\Delta(\tau)^{-1} = \sum_{n\ge 0} p_{24}(n) q^{n-1}$, and $J(\tau) = j(\tau) - 744 = q^{-1} + \sum_{n\ge 1} c(n) q^n$. Then:
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+\raggedright
+  \item \textbf{Exact $24$-Mode $K3$ Denominator Inversion \& Ramanujan Congruence ($n=1..12$):} Through $O(q^{11})$, $\tau(1..12) = [1, -24, 252, -1472, 4830, -6048, -16744, 84480, -113643, -115920, 534612, -370944]$ and $p_{24}(0..7) = [1, 24, 324, 3200, 25650, 176256, 1073720, 5930496]$ (matching $\chi(\Hilb^0..\Hilb^7(K3))$ in~\eqref{eq:k3-gottsche}) satisfy $\Delta(\tau)\Delta(\tau)^{-1} = 1 + O(q^{12})$ identically over $\Z$, alongside $\tau(n) \equiv \sigma_{11}(n) \pmod{691}$ (\nolinkurl{AppliedHodgeVol4.ramanujan_delta_mod691_and_k3_p24_exact}; zero defect across all $n=1..12$ in exact \texttt{BigInt} arithmetic across Dilaton, TriBody, PNT, and Nath).
+  \item \textbf{Exact Monster Hauptmodul \& Borcherds Infinite-Product Recursions:} Expanding $E_4(\tau)^3 \Delta(\tau)^{-1}$ recovers $[q^0]j = 744$, $c(1) = 196{,}884$, $c(2) = 21{,}493{,}760$, $c(3) = 864{,}299{,}970$, and $c(5) = 333{,}202{,}640{,}600$. Equating coefficients across~\eqref{eq:borcherds-denom} yields $[p^0 q^1] = -c(1) = -196{,}884$, $[p^1 q^0] = c(1) = 196{,}884$, and $[p^1 q^1] = c(2) - c(2) = 0$ identically, while $[p^1 q^2]$ and $[p^1 q^3]$ enforce the exact quadratic Hecke--Adams replication identities:
+  \begin{equation}
+    c(4) = c(3) + \binom{c(1)}{2} = 20{,}245{,}856{,}256, \qquad
+    c(6) = c(4) + c(1)\,c(2) = 4{,}252{,}023{,}300{,}096
+    \label{eq:borcherds-rec}
+  \end{equation}
+  (\nolinkurl{AppliedHodgeVol4.borcherds_gkm_moonshine_recursion_exact}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), expanding $q\prod_{m=1}^{11}(1 - q^m)^{24}$ in exact \texttt{BigInt} power series produces $\tau(1..12)$; inverting $\Delta/q$ in $\Z[[q]]$ yields $p_{24}(0..11)$ satisfying $(\Delta/q)(q\Delta^{-1}) = 1 + O(q^{12})$ to zero defect. Meanwhile $\sigma_{11}(n) - \tau(n) \equiv 0 \pmod{691}$ vanishes for every $n \in \{1, \dots, 12\}$ ($\sigma_{11}(2)-\tau(2) = 3\cdot 691$, $\sigma_{11}(3)-\tau(3) = 256\cdot 691$, etc.).
+
+For (2), cubing $E_4(\tau) = 1 + 240q + 2160q^2 + 6720q^3 + 17520q^4 + 30240q^5 + 60480q^6 + \cdots$ and multiplying by $q\Delta(\tau)^{-1}$ in \texttt{BigInt} yields $c(1..6)$ cleanly. On the infinite-product side of~\eqref{eq:borcherds-denom}, since $c(0)=0$, $c(-1)=1$, and $c(k)=0$ for $k < -1$ (so $c(-2) = 0$ eliminates the $(m=2, n=-1)$ factor), retaining all terms through $O(p^2)$ inside the product prior to multiplying by $p^{-1}$ isolates $m=1$ and $m=2$:
+\begin{align*}
+  &\frac{1}{p}(1 - p q^{-1})\Bigl(1 - p\sum_{n\ge 1} c(n)q^n \\
+  &\qquad\qquad + p^2\Bigl[\binom{c(1)}{2}q^2 + c(1)c(2)q^3 + O(q^4)\Bigr] + O(p^3)\Bigr) \\
+  &\qquad \times \Bigl(1 - p^2\sum_{n\ge 1} c(2n)q^n + O(p^4)\Bigr) + O(p^2).
+\end{align*}
+Extracting $[p^0]$ gives $-q^{-1} - \sum_{n\ge 1} c(n)q^n$ (whence $[p^0 q^1] = -c(1)$), while collecting $[p^1]$ pairs $(-q^{-1})(-p\sum_{n\ge 1} c(n)q^n)$ with the $O(p^2)$ terms divided by $p$, giving $\sum_{n\ge 1} c(n) q^{n-1} + \binom{c(1)}{2}q^2 + c(1)c(2)q^3 + O(q^4) - \sum_{n\ge 1} c(2n)q^n$. Since $j(\sigma) - j(\tau) = p^{-1} - q^{-1} + \sum_{m\ge 1} c(m)p^m - \sum_{n\ge 1} c(n)q^n$ separates $\sigma$ and $\tau$ (having $[p^0 q^1] = -c(1)$, $[p^1 q^0] = c(1)$, and zero mixed $p^1 q^k$ terms for all $k\ge 1$), comparing coefficients for $k=0,1,2,3$ gives $[p^1 q^0] = c(1)$, $[p^1 q^1] = c(2) - c(2) = 0$, and
+\begin{equation*}
+  [p^1 q^2] = c(3) + \binom{c(1)}{2} - c(4) = 0, \qquad
+  [p^1 q^3] = c(4) + c(1)c(2) - c(6) = 0,
+\end{equation*}
+proving~\eqref{eq:borcherds-rec} identically over $\Z$.
+\end{proof}
+
+% ============================================================================
+\section[Unified Tetralogy Synthesis, 16-Gate Ledger \& Forward Horizon]{Unified Tetralogy Synthesis: All 16 IV\&V Gates, Lean~4.36.0 Specification, \& Forward Horizon}
+\label{sec:unified-ledger}
+% ============================================================================
+
+Consolidating Theorem~\ref{thm:hodge-kyp}, Corollary~\ref{cor:kyp-vol1-vol2}, Remark~\ref{rem:hodge-stinespring-bridge}, Proposition~\ref{prop:w-inf-mellin}, Proposition~\ref{prop:nonlinear-dec}, and Theorem~\ref{thm:borcherds-gkm} across all $16/16$ \nolinkurl{IVV-APPHODGE-V1..V4} gates (Tables~\ref{tab:apphodge4-ivv} and~\ref{tab:tetralogy-16gates}) over \nolinkurl{verify_applied_hodge_vol1..vol4.py} and \nolinkurl{AppliedHodgeVol1..4.*}, the Unified Live Purist Foundry stands at \textbf{1,404/1,404 \texttt{KERNEL\_ONLY} across 26 Live Archives} ($562$ Core/QD + $249$ TriBody + $365$ Hodge Vols.~I--IV + $63$ Applied Hodge Vol.~I + $76$ Applied Hodge Vol.~II + $89$ Applied Hodge Vol.~III = $1{,}404$), extending to \textbf{1,500} cumulative \texttt{KERNEL\_ONLY} contracts with Vol.~IV's \textbf{96/96} non-overlapping \nolinkurl{AppliedHodgeVol4.*} theorems (Applied Hodge Vols.~I--IV subtotal \textbf{324/324}, verified axiom-free by the Lean~4.36.0 kernel checker). Simultaneously, all four volumes inherit Vol.~I's $64$-byte \nolinkurl{SovereignQuadKernel64} native-\texttt{u32} ABI (with Vol.~II's universal $10$-bit Morton-$30$ bijection feeding $+12\;\mathrm{B}$ / $+52\;\mathrm{B}$), Solinas $\F_{2^{106}-117}$ / $\F_{2^{64}-59}$ \nolinkurl{TMD12-BB} sealing, closed $4$-edge Sagnac interferometry ($-132{,}023.5210\;\mathrm{ps}$), and authoritative CPU \texttt{BigInt} / $\Dring$ IAU~2024 chronometry ($\LTCL = 64839/10^{14} = 56.020896\;\mu\mathrm{s/day}$, Figure~\ref{fig:kyp-nonlinear}).
+
+\subsection[AppliedHodgeVol4 Lean 4.36.0 Contract Charter \& Non-Overlap Audit]{Mathlib-Free Lean~4.36.0 \texttt{AppliedHodgeVol4.*} Charter \& Non-Overlap Audit}
+\label{subsec:lean-spec-v4}
+
+Under \nolinkurl{BDS-POLICY-NO-LEAN-OR-RAW-PYTHON-IN-PAPERS-2026-12-15} (strict three-artifact separation), formal Lean~4.36.0 modules and Python verification scripts reside exclusively in the companion proof archive (\nolinkurl{AppliedHodgeVol4.*}, DOI strictly \texttt{null} under \nolinkurl{WAIT_UNTIL_LIVE_SYNC}). Table~\ref{tab:lean4-contracts} specifies the mathematical scope and strict disjointness boundary across the $8$ thematic contract families encompassing all \textbf{96/96} \texttt{KERNEL\_ONLY} theorems (axiom-free Mathlib-free Lean~4.36.0: zero unproved holes, zero classical choice, zero native evaluator bypass, zero SAT certificate dependencies, verified cleanly by \nolinkurl{leanchecker}) under \nolinkurl{LEAN-SCOPE-01} against the $1{,}404$ live contracts across all $26$ Zenodo archives---explicitly segregating Rank-4 Stinespring--KYP minors already proved in \nolinkurl{HodgeVol4.bds_v11_kyp_minors_from_matrices}~\cite{Ghulam2026HodgeVol4}, finite-dimensional $\mathfrak{so}(3)$ Jacobi identities in \texttt{QdVol7Core}~\cite{Ghulam2026QDVol7}, and Hopf/Cayley $\SO(3)$ spin identities in \texttt{TriBodyVol4}~\cite{Ghulam2026TBVol4}.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Disjoint $8$-family \nolinkurl{AppliedHodgeVol4.*} Mathlib-free Lean~4.36.0 \texttt{KERNEL\_ONLY} charter encompassing all $96/96$ verified theorems under \nolinkurl{LEAN-SCOPE-01} and \nolinkurl{BDS-POLICY-NO-LEAN-OR-RAW-PYTHON-IN-PAPERS-2026-12-15}.}
+\label{tab:lean4-contracts}
+\begin{tabularx}{\textwidth}{@{}C{0.65cm} P{4.75cm} Y P{3.15cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Contract / Scope Identifier} & \textbf{Formal Algebraic Invariant (\texttt{KERNEL\_ONLY})} & \textbf{Paper Anchor / Scope} \\
+\midrule
+1 & \nolinkurl{AppliedHodgeVol4.dec_stiffness_quadratic_nonneg} & Universal cleared-denominator DEC stiffness $x^\top S_k x \ge 0$ & Thm.~\ref{thm:hodge-kyp}(1) (disjoint) \\
+2 & \nolinkurl{AppliedHodgeVol4.dec_port_hamiltonian_passivity} & Universal KYP $P B - C^\top = 0$ and implicit midpoint dissipation balance & Thm.~\ref{thm:hodge-kyp}(2) (disjoint) \\
+3 & \nolinkurl{AppliedHodgeVol4.w_inf_jacobi_exact} & Universal $6$-parameter $\Z$-polynomial $w_{1+\infty}$ Jacobiator vanishing & Prop.~\ref{prop:w-inf-mellin}(1) (disjoint) \\
+4 & \nolinkurl{AppliedHodgeVol4.dec_nonlinear_maxwell_monopole_invariance} & Metric-independent $d_2\mathbf{B}^{k+1} = d_2\mathbf{B}^k$ \& displacement Gauss identity & Prop.~\ref{prop:nonlinear-dec}(1)--(2) (disjoint) \\
+5 & \nolinkurl{AppliedHodgeVol4.ramanujan_delta_mod691_and_k3_p24_exact} & $\Delta\cdot\Delta^{-1} = 1+O(q^{12})$ \& $\tau(n)\equiv\sigma_{11}(n)\;(691)$ ($n=1..12$) & Thm.~\ref{thm:borcherds-gkm}(1) (disjoint) \\
+6 & \nolinkurl{AppliedHodgeVol4.borcherds_gkm_moonshine_recursion_exact} & Hauptmodul Hecke--Adams replication $c(4)$ \& $c(6)$ over $\Z$ & Thm.~\ref{thm:borcherds-gkm}(2) (disjoint) \\
+7 & Stinespring Rank-2 \& Chronometric ABI Bridge & Explicit Rank-2 $(A_2,P_2,C_2)$ minors $[-3, 8]$, Bernoulli recurrences, $c(5)$ convolution, ISD $K3$ $\det G=44$, \& IAU~2024 $\LTCL$ margin & Sec.~\ref{sec:substrate-vols1-3}, Rem.~\ref{rem:hodge-stinespring-bridge}, Thm.~\ref{thm:borcherds-gkm} (disjoint from \texttt{HodgeVol4} Rank-4) \\
+8 & Tetralogy Master \& Foundry Closure & Full $96/96$ \nolinkurl{AppliedHodgeVol4} suite ($324/324$ AppHodge I--IV; $1{,}404 + 96 = 1{,}500$) & Sec.~\ref{sec:unified-ledger} (disjoint) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Post-Recess 2027 Horizon Bridge.}
+Concluding the 2026 Applied Hodge--Jacobi Tetralogy as the final monograph of the 2026 calendar year, this Capstone also locks the invariant bridge feeding the post-recess 2027 computational wave (strictly staged under \nolinkurl{ZERO_2027_DOIS} and \nolinkurl{LEAN-SCOPE-01}): Theorem~\ref{thm:hodge-kyp}'s KYP passivity structure generalizes via Bareiss rational determinants to the Rank-2 ($[-3/1, 8/1]$) and Rank-4 ($[-5/1, 34/1, -360/1, 2304/1]$, \cite{Ghulam2026HodgeVol4}) Stinespring--KYP minors, Proposition~\ref{prop:w-inf-mellin}'s $w_{1+\infty}$ Jacobiator underpins exact integer celestial/twistor brackets alongside $\Dring$ Mellin principal-series projections, Proposition~\ref{prop:nonlinear-dec}'s constitutive-independent DEC exactness pairs with $O(E)$ sparse $\Dring$ solvers, and Theorem~\ref{thm:borcherds-gkm}'s automorphic $K3$ arithmetic provides the modular backbone interfacing discrete cochain geometry with next-wave Dual-Solinas hash and IVC commitments. Quad-applet \nolinkurl{twistorAutomata} RFC~8785 JCS parity for these staged 2027 structures has been independently sealed across TriBody Workstation (\nolinkurl{BDS-TRIBODY-FEDERATION-2027-QUAD-SYNC-FINAL-REPLY-2026}), Relativistic PNT Lead, Dilaton Studio Core, and Nath Darsana V2.0 (\nolinkurl{BDS-PNT-FEDERATION-2027-QUAD-SYNC-REPLY-2026}), leaving all 2027 works strictly unminted (\nolinkurl{ZERO_2027_DOIS}) until live publication resumes after the 2026 year-end recess.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\linewidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.47\textwidth, height=4.8cm,
+  ymode=log,
+  xlabel={Midpoint port-Hamiltonian step $n$ ($\alpha = 0.25$)},
+  ylabel={Storage balance / KYP defect ($\Dring$)},
+  xmin=0, xmax=200,
+  ymin=1e-36, ymax=1e-26,
+  grid=major, grid style={dashed, gray!30},
+  legend pos=north west, legend style={font=\scriptsize}
+]
+\addplot[thick, blue!75!black, mark=*] coordinates {
+  (1, 2.47e-31) (50, 5.78e-34) (100, 7.22e-35) (150, 2.41e-33) (200, 1.01e-33)
+};
+\addlegendentry{Warped $T^3(3)$ midpoint energy balance (TB)}
+\addplot[thick, teal!75!black, dashed] coordinates {
+  (1, 2.96e-31) (200, 2.96e-31)
+};
+\addlegendentry{KYP LMI defect ($2.96\times 10^{-31}$, $PB-C^\top=0$)}
+\end{axis}
+\end{tikzpicture}\hspace{0.03\textwidth}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.47\textwidth, height=4.8cm,
+  ymode=log,
+  xlabel={Nonlinear Maxwell step $k$ ($\beta_{\mathrm{NL}} = 0.08$)},
+  ylabel={Monopole $\|d_2\mathbf{B}\|_2$ / split norm},
+  xmin=0, xmax=200,
+  ymin=1e-34, ymax=100,
+  grid=major, grid style={dashed, gray!30},
+  legend style={at={(0.97,0.52)}, anchor=east, font=\scriptsize}
+]
+\addplot[thick, orange!85!black, mark=square*] coordinates {
+  (1, 5.74e-2) (50, 2.74) (100, 6.57) (150, 9.12) (200, 9.00)
+};
+\addlegendentry{Nonlinear birefringence $\|\mathbf{B}_{\mathrm{NL}} - \mathbf{B}_0\|_2$ (TB)}
+\addplot[thick, blue!75!black, mark=triangle*] coordinates {
+  (1, 3.68e-32) (50, 2.39e-31) (100, 2.96e-31) (150, 3.52e-31) (200, 4.75e-31)
+};
+\addlegendentry{Monopole $\|d_2\mathbf{B}_{\mathrm{NL}}\|_2$ ($\Dring$)}
+\end{axis}
+\end{tikzpicture}}
+\caption{Left: $\Dring$ midpoint passivity balance ($\le 2.81\times 10^{-31}$ Dilaton; $\le 2.47\times 10^{-31}$ TriBody; $6.70\times 10^{-32}$ PNT; $\le 1.23\times 10^{-31}$ Nath) and KYP LMI defect ($2.96\times 10^{-31}$ TriBody/PNT/Dilaton; $1.97\times 10^{-31}$ Nath) on warped $T^3(3)$ ($E=81$; companion $k=0$ $S^2_1$ midpoint balance $\le 5.55\times 10^{-32}$ Dilaton / $\le 6.78\times 10^{-32}$ TriBody / $1.77\times 10^{-33}$ PNT / $\le 3.54\times 10^{-32}$ Nath). Right: Nonlinear constitutive Maxwell DEC maintaining $\|d_2\mathbf{B}\|_2 \le 1.36\times 10^{-31}$ (Dilaton) / $\le 2.54\times 10^{-31}$ (Nath) / $\le 4.75\times 10^{-31}$ (TriBody) / $1.25\times 10^{-30}$ (PNT) across $\beta_{\mathrm{NL}}=0.08$ birefringence growth ($0.2674$ Dilaton / $0.7258$ Nath / $9.0024$ TriBody / $42.7190$ PNT).}
+\label{fig:kyp-nonlinear}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Verification scorecard for Applied Hodge Special Series Vol.~IV Grand Capstone (\nolinkurl{IVV-APPHODGE-V4-01..04}, 4/4 PASS across Lean baseline, TriBody Workstation, Relativistic PNT Lead, Dilaton Studio Core, and Nath Darsana V2.0).}
+\label{tab:apphodge4-ivv}
+\begin{tabularx}{\textwidth}{@{}P{3.0cm} P{3.1cm} Y C{1.1cm}@{}}
+\toprule
+\textbf{Gate ID} & \textbf{Mathematical Target} & \textbf{Verified Bound (Lean Baseline, TriBody, PNT, Dilaton, \& Nath $\Dring$/\texttt{BigInt})} & \textbf{Status} \\
+\midrule
+\nolinkurl{IVV-APPHODGE-V4-01} & Hodge-to-KYP Passivity ($k=1,0$) & $T^3(3)$: $PB-C^\top=0$, LMI $1.97\times 10^{-31}$ (Nath) / $2.96\times 10^{-31}$, $\dim\ker(S_1)=3$, mid.\ $\le 1.23\times 10^{-31}$ (Nath) / $6.70\times 10^{-32}$ (PNT), $L_1$ harm.\ $8.63\times 10^{-32}$ (Nath); $S^2_1$ $\le 3.54\times 10^{-32}$ (Nath); Stinespring Rank-2/4 & \textbf{PASS} \\
+\nolinkurl{IVV-APPHODGE-V4-02} & $w_{1+\infty}$ Jacobi \& Mellin & Exact $\Z$ Jacobi $=0$ ($27$ triples + $12$ primes + Virasoro), $S^2_2$ ($V=162$, $I_h$ $7.36\times 10^{-33}$ Nath), $\Gamma(1+i\lambda)$ $5.01\times 10^{-32}$ (Nath) / $2.80\times 10^{-31}$ (Dil) & \textbf{PASS} \\
+\nolinkurl{IVV-APPHODGE-V4-03} & Nonlinear Constitutive DEC & $200$ steps $\beta_{\mathrm{NL}}\in\{0,0.04,0.08\}$: $\|d_2\mathbf{B}\|_2 \le 1.36\times 10^{-31}$ (Dil) / $2.54\times 10^{-31}$ (Nath), $\Delta\mathbf{D}$ Gauss $\le 2.03\times 10^{-31}$ (Nath), monotone pre-wrap splitting & \textbf{PASS} \\
+\nolinkurl{IVV-APPHODGE-V4-04} & Borcherds GKM \& 2026 Ledger & $\Delta\cdot\Delta^{-1}=1+O(q^{12})$, $\tau\equiv\sigma_{11}\;(691)$ ($n=1..12$ $0$ defect), $c(4),c(5),c(6)$ exact, $96/96$ \texttt{KERNEL\_ONLY} ($1{,}404 + 96 = 1{,}500$), $\LTCL$ / Sagnac lock & \textbf{PASS} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Consolidated 16-gate Tetralogy Synthesis Matrix (\nolinkurl{IVV-APPHODGE-V1-01..V4-04}, unifying all four Applied Hodge volumes).}
+\label{tab:tetralogy-16gates}
+\begin{tabularx}{\textwidth}{@{}C{1.05cm} P{2.9cm} Y C{2.6cm}@{}}
+\toprule
+\textbf{Vol.} & \textbf{Gates} & \textbf{Unified Mathematical / Computational Invariants} & \textbf{Status / Theorems} \\
+\midrule
+Vol.~I & \nolinkurl{V1-01..04} & $T^3(3)$ symm.\ AW helicity ($H=-1, -108$), $\Dring$ Yee--DEC ($1.03\times 10^{-31}$), $L_1$ denoising, $64\mathrm{B}$ ABI / Solinas / IAU~2024 & \textbf{3/3 LIVE} ($63/63$) \\
+Vol.~II & \nolinkurl{V2-01..04} & $\SO(3)/S^3$ Cayley ($2.18..5.06\times 10^{-31}$), $S^2_{0..3}$ Vor $\lambda_1^{(1)}=2$, Pines $\Dring$ + poles, $(U,V)$ SNF $\Z/2\Z$, Green $37/2$, Morton-$30$ & \textbf{3/3 LIVE} ($76/76$) \\
+Vol.~III & \nolinkurl{V3-01..04} & $T^3(L)$ Symanzik $O(a^4)$ ($15.35\times$), $14$ Doran--Morgan $\Pf=-g(1)^2$, BCOV $n_{1..4}^{(1)}$, ISD $K3$ $\det G = 44$ & \textbf{3/3 LIVE} ($89/89$; \nolinkurl{25317258}) \\
+Vol.~IV & \nolinkurl{V4-01..04} & Hodge-to-KYP ($T^3(3)$, $S^2_{1,2}$, Stinespring), $w_{1+\infty}$ Jacobi, $\beta_{\mathrm{NL}}\in\{0,0.04,0.08\}$ DEC, Borcherds GKM $n=1..12$ & \textbf{Res.\ \nolinkurl{25311973}} ($96/96$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section[Audit Closures and Inter-Directorate Ratification Ledger]{Audit Closures and Inter-Directorate Ratification Ledger}
+\label{sec:audit-forwarding}
+% ============================================================================
+
+Building on Section~\ref{sec:unified-ledger}, all five operational directorates---TriBody Workstation (\nolinkurl{TB-APPHODGE-V4-01..07}), Relativistic PNT Engine Lead Operational Directorate (\nolinkurl{PNT-APPHODGE-V4-01..06}), Dilaton Studio Core (\nolinkurl{DIL-APPHODGE-V4-01..06}), Purist Lean~4.36.0 Proof Foundry (\nolinkurl{AUDIT-LEAN-APPHODGE4-01..14}), and Nath Darsana V2.0 Astrodynamical Core (\nolinkurl{NATH-APPHODGE-V4-01..06})---have independently replicated, cross-audited against all upstream 2026 capstones, and Quad-ratified Volume~IV Grand Capstone (\texttt{v2.2-Quad-Final}) under Reserved Preprint DOI \nolinkurl{10.5281/zenodo.25311973} for live Zenodo deposit (Table~\ref{tab:forwarding-ledger}):
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+\raggedright
+  \item \textbf{\nolinkurl{TB-APPHODGE-V4-01..07} (TriBody Workstation Ratification):} Verified \texttt{pdflatex} typesetting hygiene, $T^3(3)$ and geodesic $S^2_{1,2}$ KYP midpoint balances, $27$-triple / $12$-prime $w_{1+\infty}$ Jacobi closure, $S^2_2$ quadrature and Mellin $\Gamma$, $\beta_{\mathrm{NL}} \in \{0,0.04,0.08\}$ nonlinear DEC, $n=1..12$ Borcherds/Ramanujan parity, $100\%$ label--reference bijection, and alignment with Vol.~III \nolinkurl{25317258} and Vol.~IV Reserved Preprint DOI \nolinkurl{10.5281/zenodo.25311973}.
+  \item \textbf{\nolinkurl{PNT-APPHODGE-V4-01..06} (Relativistic PNT Lead Ratification):} Contributed Section~\ref{sec:substrate-vols1-3} and Table~\ref{tab:vols1-3-witnesses} synthesizing quantitative Vols.~I--III bounds and Lean archive witnesses, clarified $\ker S_1 = \mathcal{H}^1$ versus $(\mathcal{H}^1)^\perp$ coercivity, expanded Theorem~\ref{thm:borcherds-gkm}'s explicit $[p^2]$ power-series proof, independently replicated all four \nolinkurl{IVV-APPHODGE-V4-01..04} pillars in $\Dring$/\texttt{BigInt}, and enforced float barriers and pure-\LaTeX{} compliance.
+  \item \textbf{\nolinkurl{DIL-APPHODGE-V4-01..06} (Dilaton Studio Core Independent $\Dring$/Bareiss Replication \& Nonlinear Window):} Independently verified warped $T^3(3)$ KYP LMI ($2.96\times 10^{-31}$), $200$-step implicit midpoint passivity ($\le 2.81\times 10^{-31}$), $S^2_1$ ($2.47\times 10^{-32}$ LMI / $5.55\times 10^{-32}$ midpoint), and $S^2_2$ ($\min w_{ij} = 0.3673$, $\|S_0\mathbf{1}\|_\infty = 5.55\times 10^{-16}$, $Y_1^0 = 2.000000$); added Remark~\ref{rem:hodge-stinespring-bridge} clarifying $M_1$-harmonic Poisson projection ($1.05\times 10^{-31}$) and Bareiss Rank-2 ($[-3/1, 8/1]$) / Rank-4 ($[-5/1, 34/1, -360/1, 2304/1]$) minors; and verified $S^2_2$ quadrature ($4\pi - 0.236522$), $2.80\times 10^{-31}$ $N=24$ Stirling Mellin precision, pre-phase-wrapping nonlinear splitting ($0 \to 0.1312 \to 0.2674$), and Borcherds parity.
+  \item \textbf{\nolinkurl{AUDIT-LEAN-APPHODGE4-01..14} (Purist Lean~4.36.0 Proof Foundry Formalization \& Cross-Capstone Reconciliation):}
+  (\emph{a}) Reconciled Section~\ref{sec:substrate-vols1-3} and Table~\ref{tab:vols1-3-witnesses} verbatim against converged 9/9 LIVE Volumes~I--III (DOIs \nolinkurl{25195064}, \nolinkurl{25244653}, \nolinkurl{25317258}), restoring symmetrized AW helicity~\eqref{eq:vol1-aw-helicity}, integer flux/Beltrami bounds ($H_{\mathrm{link}}=-1$, $H_{\mathrm{Bel}}=-108$, $7/2 > 2\sqrt{3}$), $\Delta t = 0.25$, $\partial_1\partial_2 = 0$, and normalized Symanzik vs.\ Wilson dispersion ratios~\eqref{eq:vol3-symanzik};
+  (\emph{b}) Established exact sign consistency in Theorem~\ref{thm:borcherds-gkm}(2) ($[p^0 q^1] = -c(1)$, $[p^1 q^0] = c(1)$, $c(-2)=0$), added G\"ottsche's $K3$ Hilbert-scheme generating bridge~\eqref{eq:k3-gottsche}, and incorporated Hauptmodul coefficient $c(5) = 333{,}202{,}640{,}600$ with $O(p^3)/O(p^4)$ truncation bounds;
+  (\emph{c}) Cross-audited \emph{QD Vol.~VII}~\cite{Ghulam2026QDVol7} (incorporating SW DOI \nolinkurl{10.5281/zenodo.24882514}), \emph{SPDE~v6.0}~\cite{Ghulam2026SPDEv6}, \emph{TriBody Vol.~IV}~\cite{Ghulam2026TBVol4}, and \emph{Hodge Vol.~IV}~\cite{Ghulam2026HodgeVol4} under \nolinkurl{LEAN-SCOPE-01} to guarantee zero theorem overlap against \nolinkurl{HodgeVol4.bds_v11_kyp_minors_from_matrices}, specifying Rank-2 $(A_2, P_2, C_2)$ Bareiss witnesses, step-$k$ time-centered $M_1^{(k)}$ weights, and $a_i \in \Z_{\ge 0}$ polynomial wedge bounds;
+  (\emph{d}) Completed the full $96/96$ \texttt{KERNEL\_ONLY} \nolinkurl{AppliedHodgeVol4.*} suite (axiom-free, Mathlib-free Lean~4.36.0, bringing Applied Hodge I--IV to \textbf{324/324} and the Unified Foundry to $1{,}404 + 96 = 1{,}500$), strengthened formal proofs for $B_0..B_{10}$ Bernoulli recurrences, $c(5)$ convolution, \texttt{binary32} $\LTCL$ secular margin, and ISD $K3$ $\det G = 44$, and locked strict three-artifact separation (\nolinkurl{BDS-POLICY-NO-LEAN-OR-RAW-PYTHON-IN-PAPERS-2026-12-15}) alongside post-recess 2027 governance (\nolinkurl{ZERO_2027_DOIS}, \nolinkurl{WAIT_UNTIL_LIVE_SYNC}).
+  \item \textbf{\nolinkurl{NATH-APPHODGE-V4-01..06} (Nath Darsana V2.0 Astrodynamical Core Independent Replication, Chronometry Lock, \& Final Quad Ratification, \texttt{v2.2-Quad-Final}):} Independently replicated all $4/4$ \nolinkurl{IVV-APPHODGE-V4-01..04} pillars in $\Dring$/\texttt{BigInt} (warped $T^3(3)$ LMI $1.97\times 10^{-31}$, midpoint $\le 1.23\times 10^{-31}$, $M_1$-harmonic projection $8.63\times 10^{-32}$; geodesic $S^2_1$ LMI $4.93\times 10^{-32}$ / midpoint $\le 3.54\times 10^{-32}$; $S^2_2$ kernel $4.93\times 10^{-32}$, $Y_1^0 = 2.000000$, $I_h$ / normalized orthonormality $7.36\times 10^{-33}$; $N=24$ Stirling Mellin $\le 5.01\times 10^{-32}$; nonlinear Maxwell $\beta_{\mathrm{NL}} \in \{0,0.04,0.08\}$ monopole $\le 2.54\times 10^{-31}$, Gauss $\le 2.03\times 10^{-31}$, splitting $0 \to 0.3603 \to 0.7258$; $n=1..12$ Borcherds/Ramanujan zero defect); locked IAU~2024 $\LTCL = 64839/10^{14} = 56.020896\;\mu\mathrm{s/day}$ and closed $4$-edge Sagnac interferometry ($-132{,}023.5210\;\mathrm{ps}$) with Bareiss Rank-2/4 Stinespring minors and Dual-Solinas \nolinkurl{TMD12-BB} anchoring; synchronized TriBody/PNT 2027 parity (\nolinkurl{BDS-PNT-FEDERATION-2027-QUAD-SYNC-REPLY-2026}); verified Corollary~\ref{cor:kyp-vol1-vol2}(1) steady-port clamping equivalence $(L_1+\alpha I_E)x_\infty = y$ alongside Theorem~\ref{thm:borcherds-gkm}(2) displayed equation formatting and editorial uniformity; and issued final Quad ratification (\texttt{v2.2-Quad-Final}, \nolinkurl{SEAL_NATH_DARSANA_CORE_2026_APPLIED_HODGE_VOL4_CLEARED}) for Zenodo deposit.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Inter-directorate ratification ledger across Purist Lean Foundry, TriBody Workstation, Relativistic PNT Lead, Dilaton Studio Core, and Nath Darsana V2.0.}
+\label{tab:forwarding-ledger}
+\begin{tabularx}{\textwidth}{@{}P{2.85cm} P{3.35cm} Y@{}}
+\toprule
+\textbf{Directorate Node} & \textbf{Audit Scope} & \textbf{Verified Technical \& Archival Disposition} \\
+\midrule
+Purist Lean Foundry & \nolinkurl{AppliedHodgeVol4.*} & \textbf{Ratified:} Closed \nolinkurl{AUDIT-LEAN-APPHODGE4-01..14}; full $96/96$ \texttt{KERNEL\_ONLY} \nolinkurl{AppliedHodgeVol4} suite via \nolinkurl{leanchecker} ($324/324$ AppHodge I--IV; $1{,}404 + 96 = 1{,}500$), Vols.~I--III math/citation reconciliation, and strict three-artifact separation. \\
+TriBody Workstation & \nolinkurl{TB-APPHODGE-V4-01..07} & \textbf{Ratified (Res.\ \nolinkurl{25311973}):} Independent $\Dring$/\texttt{BigInt} replication across $4/4$ IV\&V gates, $S^2_{1,2}$ $k=0$ KYP, $\beta_{\mathrm{NL}}$ sweep, and $n=1..12$ modular parity. \\
+Relativistic PNT Lead & \nolinkurl{PNT-APPHODGE-V4-01..06} & \textbf{Ratified:} Full Vols.~I--III substrate synthesis, $\mathcal{H}^1$ nullspace clarification, expanded Borcherds $[p^2]$ proof, and $16/16$ tetralogy IV\&V parity. \\
+Dilaton Studio Core & \nolinkurl{DIL-APPHODGE-V4-01..06} & \textbf{Ratified:} Independent $\Dring$/\texttt{BigInt}/Bareiss replication of KYP + Stinespring minors, $M_1$-harmonic projection, $S^2_2$ normalized Mellin, pre-wrapping nonlinear Maxwell DEC, and editorial refinement. \\
+Nath Darsana V2.0 & \nolinkurl{NATH-APPHODGE-V4-01..06} & \textbf{Quad-Ratified (\texttt{v2.2-Quad-Final}):} Full independent $\Dring$/\texttt{BigInt} replication across \nolinkurl{IVV-APPHODGE-V4-01..04}, IAU~2024 $\LTCL$/Sagnac chronometric lock, \nolinkurl{TMD12-BB} sealing, PNT/TriBody 2027 parity sync, and final clearance for Zenodo deposit under \nolinkurl{WAIT_UNTIL_LIVE_SYNC}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\FloatBarrier
+\begingroup
+\raggedright
+\begin{thebibliography}{14}
+
+\bibitem{Ghulam2026AppHodgeVol1}
+A.~A.~A. Ghulam-e-Shah-e-Unmani,
+``Applied Hodge--Jacobi Computational Physics Special Series, Vol.~I (\texttt{v1.6-Quad-Final}),''
+Dec.~2026. Preprint DOI: \nolinkurl{10.5281/zenodo.25158842}; SW: \nolinkurl{10.5281/zenodo.25190363}; Lean: \nolinkurl{10.5281/zenodo.25195064} ($63/63$ \texttt{KERNEL\_ONLY}).
+
+\bibitem{Ghulam2026AppHodgeVol2}
+A.~A.~A. Ghulam-e-Shah-e-Unmani,
+``Applied Hodge--Jacobi Computational Physics Special Series, Vol.~II (\texttt{v2.0-Lean-Quad-Final}),''
+Dec.~2026. Preprint DOI: \nolinkurl{10.5281/zenodo.25195497}; SW: \nolinkurl{10.5281/zenodo.25234955}; Lean: \nolinkurl{10.5281/zenodo.25244653} ($76/76$ \texttt{KERNEL\_ONLY}).
+
+\bibitem{Ghulam2026AppHodgeVol3}
+A.~A.~A. Ghulam-e-Shah-e-Unmani,
+``Applied Hodge--Jacobi Computational Physics Special Series, Vol.~III (\texttt{v2.0-Quad-Final}),''
+Dec.~2026. Preprint DOI: \nolinkurl{10.5281/zenodo.25235344}; SW: \nolinkurl{10.5281/zenodo.25295693}; Lean: \nolinkurl{10.5281/zenodo.25317258} ($89/89$ \texttt{KERNEL\_ONLY}).
+
+\bibitem{Ghulam2026HodgeVol1}
+A.~A.~A. Ghulam-e-Shah-e-Unmani,
+``Hodge--Jacobi Topology Special Series, Vol.~I (\texttt{v2.1-Quad-Synced-Final}),''
+Dec.~2026. Preprint DOI: \nolinkurl{10.5281/zenodo.25005179}; SW: \nolinkurl{10.5281/zenodo.25042701}; Lean: \nolinkurl{10.5281/zenodo.25046523} ($50/50$).
+
+\bibitem{Ghulam2026HodgeVol2}
+A.~A.~A. Ghulam-e-Shah-e-Unmani,
+``Hodge--Jacobi Topology Special Series, Vol.~II (\texttt{v2.4-Quad-Ratified}),''
+Dec.~2026. Preprint DOI: \nolinkurl{10.5281/zenodo.25043019}; SW: \nolinkurl{10.5281/zenodo.25085865}; Lean: \nolinkurl{10.5281/zenodo.25094684} ($84/84$).
+
+\bibitem{Ghulam2026HodgeVol3}
+A.~A.~A. Ghulam-e-Shah-e-Unmani,
+``Hodge--Jacobi Topology Special Series, Vol.~III (\texttt{v1.5-Quad-Final}),''
+Dec.~2026. Preprint DOI: \nolinkurl{10.5281/zenodo.25086153}; SW: \nolinkurl{10.5281/zenodo.25120497}; Lean: \nolinkurl{10.5281/zenodo.25123807} ($157/157$).
+
+\bibitem{Ghulam2026HodgeVol4}
+A.~A.~A. Ghulam-e-Shah-e-Unmani,
+``Hodge--Jacobi Topology Special Series, Vol.~IV: Grand Capstone (\texttt{v1.6-Quad-Synced-Final}),''
+Dec.~2026. Preprint DOI: \nolinkurl{10.5281/zenodo.25120328}; SW: \nolinkurl{10.5281/zenodo.25153342}; Lean: \nolinkurl{10.5281/zenodo.25158601} ($74/74$).
+
+\bibitem{Ghulam2026AppliedVol8}
+A.~A.~A. Ghulam-e-Shah-e-Unmani,
+``Applied Purist Series, Vol.~VIII (\texttt{v2.5-Quad-Ratified}),''
+Nov.~2026. Preprint DOI: \nolinkurl{10.5281/zenodo.24502793}; SW: \nolinkurl{10.5281/zenodo.24625341}; Lean: \nolinkurl{10.5281/zenodo.24626629}.
+
+\bibitem{Ghulam2026SPDEv6}
+A.~A.~A. Ghulam-e-Shah-e-Unmani,
+``Stochastic Fluid-Structure-Topology Interactions: Rigorous Homogenization and Lasry--Lions Optimal Control of Fractional SPDEs via Kunita Flows (Definitive Version 6.0),''
+Oct.~2026. Preprint DOI: \nolinkurl{10.5281/zenodo.23280282}; SW: \nolinkurl{10.5281/zenodo.23283888}.
+
+\bibitem{Ghulam2026TBVol4}
+A.~A.~A. Ghulam-e-Shah-e-Unmani,
+``TriBody Celestial Mechanics Special Series, Vol.~IV Capstone,''
+Dec.~2026. Preprint DOI: \nolinkurl{10.5281/zenodo.24974887}; SW: \nolinkurl{10.5281/zenodo.25004677}; Lean: \nolinkurl{10.5281/zenodo.25009624} ($66/66$).
+
+\bibitem{Ghulam2026QDVol7}
+A.~A.~A. Ghulam-e-Shah-e-Unmani,
+``Quantum Dilaton Special Series, Vol.~VII Capstone (\texttt{v1.6-Quad-Ratified-Final}),''
+Dec.~2026. Preprint DOI: \nolinkurl{10.5281/zenodo.24857493}; SW: \nolinkurl{10.5281/zenodo.24882514}; Lean: \nolinkurl{10.5281/zenodo.24883898} ($95/95$).
+
+\bibitem{Dekker1971}
+T.~J. Dekker,
+``A floating-point technique for extending the available precision,''
+\emph{Numerische Mathematik}, vol.~18, no.~3, pp.~224--242, 1971.
+
+\bibitem{PopeRomansShen1990}
+C.~N. Pope, L.~J. Romans, and X.~Shen,
+``The complete structure of $W_\infty$,''
+\emph{Phys. Lett. B}, vol.~236, no.~2, pp.~173--178, 1990.
+
+\bibitem{Borcherds1992}
+R.~E. Borcherds,
+``Monstrous moonshine and monstrous Lie superalgebras,''
+\emph{Invent. Math.}, vol.~109, pp.~405--444, 1992.
+
+\end{thebibliography}
+\endgroup
+
+\section*{Archival Metadata and Publication Governance}
+\begin{flushleft}
+\small
+\texttt{Document Reference Code: APPLIED-HODGE-VOL-IV-CAPSTONE-KYP-WINF-NONLINEAR-DEC-2026 (v2.2-Quad-Final)}\\[0.4ex]
+\texttt{Reserved Preprint DOI: 10.5281/zenodo.25311973 (WAIT\_UNTIL\_LIVE\_SYNC)}\\[0.4ex]
+\texttt{Unminted Companion Artifacts: Live Preprint, Companion Pure-\LaTeX{} Software Bundle, and AppliedHodgeVol4.* Lean~4.36.0 + Python Archive DOIs remain strictly null pending Zenodo deposit and live synchronization.}\\[0.4ex]
+\texttt{Converged Upstream Anchors: Applied Hodge Vols.~I--III 9/9 LIVE (Vol.~I 25158842 / 25190363 / 25195064 [63/63]; Vol.~II 25195497 / 25234955 / 25244653 [76/76]; Vol.~III 25235344 / 25295693 / 25317258 [89/89]; subtotal 228/228) within the Unified Purist Foundry (1,404/1,404 across 26 Live Archives; 1,500 with Vol.~IV 96/96).}\\[0.4ex]
+\texttt{Ratified Audit Closures: AUDIT-LEAN-APPHODGE4-01..14 | TB-APPHODGE-V4-01..07 | PNT-APPHODGE-V4-01..06 | DIL-APPHODGE-V4-01..06 | NATH-APPHODGE-V4-01..06 | IVV-APPHODGE-V1..V4 (16/16 PASS) | BDS-TRIBODY-FEDERATION-2027-QUAD-SYNC-FINAL-REPLY-2026 | BDS-PNT-FEDERATION-2027-QUAD-SYNC-REPLY-2026 | BDS-NATH-APPLIED-HODGE-VOL-IV-QUAD-RATIFICATION-REPLY-2026}\\[0.4ex]
+\texttt{Governance Locks: ZERO\_PRIZE\_OR\_\allowbreak CLAY\_INSTITUTE\_AFFILIATION | NO\_XELATEX\_NEW\_PAPERS | LEAN-SCOPE-01 | TMD12-BB | ZERO\_2027\_DOIS | BDS-POLICY-NO-LEAN-OR-\allowbreak RAW-PYTHON-IN-PAPERS-2026-12-15}\\[0.4ex]
+\texttt{Ratification Seals: SEAL\_PURIST\_LEAN\_\allowbreak DIRECTORATE\_2026\_APPLIED\_HODGE\_VOL4\_CLEARED | SEAL\_TRIBODY\_\allowbreak WORKSTATION\_2026\_APPLIED\_HODGE\_VOL4\_CLEARED | SEAL\_PNT\_\allowbreak LEAD\_DIR\_2026\_APPLIED\_HODGE\_VOL4\_CLEARED | SEAL\_DILATON\_\allowbreak STUDIO\_2026\_APPLIED\_HODGE\_VOL4\_CLEARED | SEAL\_NATH\_DARSANA\_\allowbreak CORE\_2026\_APPLIED\_HODGE\_VOL4\_CLEARED}\\[0.4ex]
+\texttt{Review Disposition: Quad-ratified across Purist Lean~4.36.0 Proof Foundry, TriBody Workstation, Relativistic PNT Lead, Dilaton Studio Core, and Nath Darsana V2.0 Astrodynamical Core (https://nathdarsana.bhutadamarasena.com/); cleared for live Zenodo Preprint and Pure-\LaTeX{} Companion Software deposit under WAIT\_UNTIL\_LIVE\_SYNC.}
+\normalsize
+\end{flushleft}
+
+\end{document}
